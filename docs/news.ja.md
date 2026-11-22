@@ -1,5 +1,5 @@
 ---
-ko_hash: 52dcd5923b7070599439d837777f9d94048d8ad9
+ko_hash: 234a70cac972e046ffd9c0553911004684be4c5b
 ---
 # 新着情報
 
@@ -15,6 +15,9 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-11-18 | [Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
+| 2026-11-13 | [Built in Europe —— 欧州 Physical AI 創業者 500 人調査](#built-in-europe) | [経営層ブリーフィング](exec.md) |
+| 2026-11-12 | [RobCo のビジョンパイプライン —— Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
 | 2026-11-03 | [NVIDIA CloudXR 6 on AWS — デジタルツインを XR ヘッドセットへストリーミング](#cloudxr-6) | [P1](pillar-1.md) · [P3](pillar-3.md) |
 | 2026-10-28 | [Archetype AI Newton — 産業センサーデータを運用インテリジェンスへ](#archetype-newton) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-10-28 | [AWS × RLWRLD — 明日の労働力のための Physical AI](#aws-rlwrld-workforce) | [Radar](radar.md) · [P2](pillar-2.md) |
@@ -30,6 +33,36 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント { #fleet-task-planning }
+
+**公開日: 2026-11-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-for-autonomous-fleet-operations-multi-robot-task-planning-on-aws/) `[4]` · ⏳ 原文照合待ち (自動スキャン 2026-11-22)**
+
+Amazon Bedrock AgentCore Runtime 上で動くプランナーエージェントが自然言語のゴールを受け取り、どのロボットにどのタスクを割り当てるかを決めるパターンを紹介する。現場はゾーン(zone)に分かれており、プランナーはそのゾーンのロボットにしかタスクを割り当てず、各スキル実行後には検証ステップが入る。ロボットが応答しなくなった場合、その結果は「不明」として扱われ、同じゾーンの別ロボットへの再割り当てか未完了として報告され、人間のオペレーターは署名付きコマンドでプランナーを迂回して直接承認・再開できる。AWS IoT Core でロボットと通信し、既存のフリートマネージャーの上に乗せる構成として説明されている。
+
+**読む際に確認する範囲**: AWS公式の技術パターン記事(アーキテクチャ・コードスニペット中心)。実際の顧客本番導入事例や実測の遅延・成功率は示されていない —— 検証済みの導入事例ではなく参照パターンの説明である。以前の「Strands Agents・Bedrock AgentCore・NVIDIA GR00T・Hugging Face LeRobot」のエッジ-トゥ-クラウド記事(AWS Open Source Blog)の後続パターンと見られる。公開リポジトリの有無は今回のセッション(全面的なegress遮断)では確認できなかった —— owner による原文照合が必要。
+
+**次のアクション**: P5 エージェントオーケストレーション・P4 現場フリート運用 —— [P5](pillar-5.md) · [P4](pillar-4.md)。
+
+## Built in Europe —— 欧州 Physical AI 創業者 500 人調査 { #built-in-europe }
+
+**公開日: 2026-11-13 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/built-in-europe-what-500-founders-tell-us-about-scaling-physical-ai/) `[4]` · ⏳ 原文照合待ち (自動スキャン 2026-11-22)**
+
+AWS Startups が Strand Partners と共同でまとめたレポートを紹介する。欧州 7 地域(英国・フランス・DACH・北欧・ベネルクス・南欧など)の Physical AI スタートアップの創業者・リーダー 500 人への調査に加え、投資家・企業の購買担当者・AWS 専門家へのインタビューを基にしている。回答者の 51% が技術を商用導入済み(うち 14% は大規模展開)、73% がクラウドで全部または一部を学習しており、71% がシミュレーション・合成データを不可欠と回答した。残る制約としてマルチモーダルデータパイプラインの管理(64%)、大規模シミュレーション・学習の計算コスト(58%)、エッジの遅延(57%)、長い企業調達サイクルが挙げられており、記事は AWS Physical AI Toolchain をこうしたギャップへの対応として位置付けている。
+
+**読む際に確認する範囲**: AWS Startups 主導の調査ベースの市場レポートであり、技術アーキテクチャ記事ではない。51%・73%・71% などの数値はすべて AWS・Strand Partners 自身が実施した調査回答の集計であり、独立した実測ではない —— 回答者の選定方法や標本の偏りは原文に明記されていない。レポート全体はダウンロード可能な PDF として公開されており、アカウントチーム限定の経路ではない。
+
+**次のアクション**: 欧州顧客対話・市場文脈の参考に —— [経営層ブリーフィング](exec.md)。
+
+## RobCo のビジョンパイプライン —— Ray on SageMaker HyperPod { #ray-hyperpod-vision }
+
+**公開日: 2026-11-12 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/scaling-physical-ai-vision-pipelines-with-ray-on-amazon-sagemaker-hyperpod/) `[4]` · ⏳ 原文照合待ち (自動スキャン 2026-11-22)**
+
+ミュンヘンの自律産業用ロボット企業 RobCo が、ロボットのコンピュータビジョン学習パイプラインを Amazon SageMaker HyperPod 上の Ray でスケールさせた事例を紹介する。Ray クラスターは Amazon EKS でオーケストレーションされ、Karpenter が CPU・GPU 混在ワークロードに合わせて自動スケーリングする。
+
+**読む際に確認する範囲**: 顧客事例紹介記事。スループットやコスト改善の具体的な数値が原文に示されているかは owner による原文照合が必要で、今回のセッションは検索スニペットのみ確認した。ビジョンのデータ処理・学習パイプラインを扱う記事であり、実機ロボットの導入成果を扱う記事ではない。
+
+**次のアクション**: P1 データパイプライン・P2 分散学習 —— [P1](pillar-1.md) · [P2](pillar-2.md)。
 
 ## NVIDIA CloudXR 6 on AWS — デジタルツインを XR ヘッドセットへストリーミング { #cloudxr-6 }
 

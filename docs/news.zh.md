@@ -1,5 +1,5 @@
 ---
-ko_hash: 52dcd5923b7070599439d837777f9d94048d8ad9
+ko_hash: 234a70cac972e046ffd9c0553911004684be4c5b
 ---
 # 新消息
 
@@ -15,6 +15,9 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-11-18 | [Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
+| 2026-11-13 | [Built in Europe —— 欧洲 500 名 Physical AI 创始人调查](#built-in-europe) | [高管简报](exec.md) |
+| 2026-11-12 | [RobCo 的视觉流水线 —— Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
 | 2026-11-03 | [NVIDIA CloudXR 6 on AWS —— 将数字孪生流式传输到 XR 头显](#cloudxr-6) | [P1](pillar-1.md) · [P3](pillar-3.md) |
 | 2026-10-28 | [Archetype AI Newton —— 将工业传感器数据转化为运营智能](#archetype-newton) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-10-28 | [AWS × RLWRLD —— 为明日的劳动力打造 Physical AI](#aws-rlwrld-workforce) | [Radar](radar.md) · [P2](pillar-2.md) |
@@ -30,6 +33,36 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体 { #fleet-task-planning }
+
+**发布日期: 2026-11-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-for-autonomous-fleet-operations-multi-robot-task-planning-on-aws/) `[4]` · ⏳ 待原文核对 (自动扫描 2026-11-22)**
+
+介绍一种运行在 Amazon Bedrock AgentCore Runtime 上的规划智能体模式：接收自然语言目标后，决定由哪台机器人执行哪项任务。现场按区域（zone）划分，规划器只把任务分配给对应区域的机器人，每个技能执行后都有验证步骤。若机器人无响应，其结果被视为"未知"，任务会重新分配给同区域的其他机器人或报告为未完成；人工操作员可通过签名命令绕过规划器直接批准或恢复作业。该模式通过 AWS IoT Core 与机器人通信，并被描述为架设在现有机群管理系统之上。
+
+**阅读时需确认的范围**：AWS 官方技术模式文章（以架构·代码示例为主）。原文未给出实际客户生产部署案例或实测延迟·成功率数据 —— 这是参考模式说明，不是经过验证的部署案例。该文似乎是此前"Strands Agents·Bedrock AgentCore·NVIDIA GR00T·Hugging Face LeRobot"边缘到云文章（AWS Open Source Blog）的后续模式。本次运行（全局 egress 封锁）未能确认是否存在公开代码仓库 —— 需 owner 对照原文确认。
+
+**下一步行动**：P5 智能体编排 · P4 现场机群运营 —— [P5](pillar-5.md) · [P4](pillar-4.md)。
+
+## Built in Europe —— 欧洲 500 名 Physical AI 创始人调查 { #built-in-europe }
+
+**发布日期: 2026-11-13 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/built-in-europe-what-500-founders-tell-us-about-scaling-physical-ai/) `[4]` · ⏳ 待原文核对 (自动扫描 2026-11-22)**
+
+介绍 AWS Startups 与 Strand Partners 联合推出的报告，基于对欧洲七个市场（英国·法国·DACH·北欧·比荷卢·南欧等）500 名 Physical AI 创业公司创始人与高管的调查，并辅以投资者·企业买家·AWS 专家访谈。51% 的受访者已将技术投入商业部署（14% 达到规模化），73% 全部或部分在云端训练，71% 认为仿真与合成数据至关重要。受访者提到的剩余制约包括多模态数据管道管理（64%）、大规模仿真与训练算力成本（58%）、边缘延迟（57%）以及冗长的企业采购周期；文章将 AWS Physical AI Toolchain 定位为对这些缺口的回应。
+
+**阅读时需确认的范围**：这是 AWS Startups 主导的调查类市场报告，不是技术架构文章。51%·73%·71% 等数据均为 AWS·Strand Partners 自行调查所得的受访者统计，不是独立实测 —— 原文未说明受访者选取方式或潜在样本偏差。完整报告以可下载的 PDF 公开，不是账户团队专属渠道。
+
+**下一步行动**：供欧洲客户对话·市场背景参考 —— [高管简报](exec.md)。
+
+## RobCo 的视觉流水线 —— Ray on SageMaker HyperPod { #ray-hyperpod-vision }
+
+**发布日期: 2026-11-12 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/scaling-physical-ai-vision-pipelines-with-ray-on-amazon-sagemaker-hyperpod/) `[4]` · ⏳ 待原文核对 (自动扫描 2026-11-22)**
+
+介绍慕尼黑的自主工业机器人公司 RobCo 如何用 Amazon SageMaker HyperPod 上的 Ray 扩展其机器人计算机视觉训练流水线。Ray 集群由 Amazon EKS 编排，Karpenter 针对 CPU·GPU 混合负载自动扩缩容。
+
+**阅读时需确认的范围**：客户案例介绍文章。原文是否给出具体的吞吐量或成本改善数据需 owner 对照原文确认 —— 本次运行仅查看了搜索摘要。该文聚焦视觉数据处理·训练流水线，不涉及实机机器人部署成果。
+
+**下一步行动**：P1 数据管道 · P2 分布式训练 —— [P1](pillar-1.md) · [P2](pillar-2.md)。
 
 ## NVIDIA CloudXR 6 on AWS —— 将数字孪生流式传输到 XR 头显 { #cloudxr-6 }
 

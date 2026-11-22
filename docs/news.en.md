@@ -1,5 +1,5 @@
 ---
-ko_hash: 52dcd5923b7070599439d837777f9d94048d8ad9
+ko_hash: 234a70cac972e046ffd9c0553911004684be4c5b
 ---
 # News
 
@@ -15,6 +15,9 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-11-18 | [Physical AI autonomous fleet operations — an agent that assigns tasks across robots](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
+| 2026-11-13 | [Built in Europe — a survey of 500 Physical AI founders](#built-in-europe) | [Executive Brief](exec.md) |
+| 2026-11-12 | [RobCo's vision pipeline — Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
 | 2026-11-03 | [NVIDIA CloudXR 6 on AWS — streaming digital twins to XR headsets](#cloudxr-6) | [P1](pillar-1.md) · [P3](pillar-3.md) |
 | 2026-10-28 | [Archetype AI Newton — from industrial sensor data to operational intelligence](#archetype-newton) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-10-28 | [AWS × RLWRLD — Building the Workforce of Tomorrow with Physical AI](#aws-rlwrld-workforce) | [Radar](radar.md) · [P2](pillar-2.md) |
@@ -30,6 +33,36 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## Physical AI autonomous fleet operations — an agent that assigns tasks across robots { #fleet-task-planning }
+
+**Published: 2026-11-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-for-autonomous-fleet-operations-multi-robot-task-planning-on-aws/) `[4]` · ⏳ awaiting source check (auto-scan 2026-11-22)**
+
+Introduces a pattern where a planner agent running on Amazon Bedrock AgentCore Runtime takes a plain-language goal and decides which robot handles which task. The site is divided into zones, and the planner only assigns a task to a robot in the right zone, with a verification step after each skill runs. If a robot stops responding, its outcome is treated as unknown and the task is either reassigned to another robot in the same zone or reported as not done; a human operator can bypass the planner directly via signed commands to approve or resume work. It communicates with robots over AWS IoT Core and is described as sitting above an existing fleet manager.
+
+**Scope to check**: An official AWS technical pattern post (architecture and code snippets). No live customer production deployment, measured latency, or success-rate figures are given — this is a reference pattern, not a validated deployment case. It appears to build on the earlier "Strands Agents + Bedrock AgentCore + NVIDIA GR00T + Hugging Face LeRobot" edge-to-cloud post (AWS Open Source Blog). This session (blanket egress block) could not confirm whether a public repository exists — needs the owner's check against the original.
+
+**Next action**: P5 agent orchestration · P4 field fleet operations — [P5](pillar-5.md) · [P4](pillar-4.md).
+
+## Built in Europe — a survey of 500 Physical AI founders { #built-in-europe }
+
+**Published: 2026-11-13 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/built-in-europe-what-500-founders-tell-us-about-scaling-physical-ai/) `[4]` · ⏳ awaiting source check (auto-scan 2026-11-22)**
+
+Introduces an AWS Startups report, produced with Strand Partners, based on a survey of 500 founders and senior leaders of Physical AI startups across seven European markets (UK, France, DACH, Nordics, Benelux, Southern Europe, etc.), plus interviews with investors, enterprise buyers, and AWS experts. 51% of respondents have their technology commercially deployed (14% at scale), 73% train wholly or partly in the cloud, and 71% call simulation and synthetic data critical. Remaining constraints cited include managing multimodal data pipelines (64%), the cost of simulation and training compute at scale (58%), edge latency (57%), and long enterprise procurement cycles; the post positions the AWS Physical AI Toolchain as a response to these gaps.
+
+**Scope to check**: An AWS Startups-led survey-based market report, not a technical architecture post. The 51%/73%/71% figures are all from AWS and Strand Partners' own survey responses, not independent measurement — the sampling method and potential bias aren't stated in the source. The full report is published as a downloadable PDF, not an account-team-only path.
+
+**Next action**: Context for European customer conversations and market framing — [Executive Brief](exec.md).
+
+## RobCo's vision pipeline — Ray on SageMaker HyperPod { #ray-hyperpod-vision }
+
+**Published: 2026-11-12 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/scaling-physical-ai-vision-pipelines-with-ray-on-amazon-sagemaker-hyperpod/) `[4]` · ⏳ awaiting source check (auto-scan 2026-11-22)**
+
+Introduces how RobCo, a Munich-based autonomous industrial robotics company, scaled its robot computer-vision training pipeline with Ray on Amazon SageMaker HyperPod. The Ray cluster is orchestrated by Amazon EKS, with Karpenter auto-scaling mixed CPU/GPU workloads.
+
+**Scope to check**: A customer case-study post. Whether the original gives specific throughput or cost-improvement figures needs the owner's check against the source — this session only reviewed search snippets. It covers the vision data-processing/training pipeline, not real-robot deployment results.
+
+**Next action**: P1 data pipelines · P2 distributed training — [P1](pillar-1.md) · [P2](pillar-2.md).
 
 ## NVIDIA CloudXR 6 on AWS — streaming digital twins to XR headsets { #cloudxr-6 }
 
