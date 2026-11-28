@@ -1,5 +1,5 @@
 ---
-ko_hash: 234a70cac972e046ffd9c0553911004684be4c5b
+ko_hash: feb0115a60f08fdd33887096e993d065df000b40
 ---
 # News
 
@@ -15,6 +15,7 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-11-20 | [Train VLA models with Hugging Face LeRobot on Amazon SageMaker AI](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI autonomous fleet operations — an agent that assigns tasks across robots](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe — a survey of 500 Physical AI founders](#built-in-europe) | [Executive Brief](exec.md) |
 | 2026-11-12 | [RobCo's vision pipeline — Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -33,6 +34,16 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## Train VLA models with Hugging Face LeRobot on Amazon SageMaker AI { #lerobot-vla-sagemaker }
+
+**Published: 2026-11-20 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/train-vla-models-with-hugging-face-lerobot-on-amazon-sagemaker-ai/) `[4]` · ⏳ Pending primary-source review (auto-scan 2026-11-28)**
+
+Introduces a reference for post-training VLA[^vla] policies on Amazon SageMaker AI using the Hugging Face LeRobot framework. A single container image (AWS PyTorch DLC 2.10 + LeRobot 0.6.1) and a single entrypoint script support both SageMaker Training Jobs (single/multi-GPU, EFA, managed Spot, checkpoint resume) and SageMaker HyperPod EKS (Kubeflow PyTorchJob), with presets for NVIDIA GR00T N1.7, π0.5, and ACT. Code is released at the [aws-samples/generative-ai-on-amazon-sagemaker](https://github.com/aws-samples/generative-ai-on-amazon-sagemaker/tree/main/examples/lerobot-vla-training-sagemaker) repository (companion PR merged 2026-11-17).
+
+**What to check when reading**: an official AWS reference guide (architecture and code focused) in a public GitHub repo — not an account-team-only path. It notes that the GR00T and π0.5 backbones need a Hugging Face token with access granted, while ACT does not. No live customer production deployment case or real-robot success-rate figures are given — this is a training-pipeline guide, not a benchmark post. This session could not reach the original post directly (global egress block), so the publish date is estimated from search-engine indexing timing (around 2026-11-20; the companion GitHub PR merged 2026-11-17) — the owner should confirm the exact date against the primary source.
+
+**Next step**: P2 model training · the π0 workshop reading path — [P2](pillar-2.md) · [π0](workshops.md#pi0-guide).
 
 ## Physical AI autonomous fleet operations — an agent that assigns tasks across robots { #fleet-task-planning }
 
@@ -108,7 +119,7 @@ VAMS is an open-source 3D/spatial-asset-management accelerator from the AWS Phys
 
 **Published: 2026-10-07 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/introducing-aws-physical-ai-toolchain/) `[3]`**
 
-A collection of reference architectures, IaC, and deployment automation for running the Physical AI lifecycle on AWS — data collection, synthetic data, training, simulation validation, and edge deployment. It connects NVIDIA GR00T (VLA[^vla] training), Isaac Sim, Isaac Lab, Cosmos, and OSMO to S3, EKS, AWS Batch, SageMaker, EC2, and IoT Greengrass (Jetson deployment), with one Terraform module per component that can be adopted one at a time. Open formats are used: Zarr→LeRobot for data, ONNX and ROS 2 at the edge. Code: [aws-samples repository](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws).
+A collection of reference architectures, IaC, and deployment automation for running the Physical AI lifecycle on AWS — data collection, synthetic data, training, simulation validation, and edge deployment. It connects NVIDIA GR00T (VLA training), Isaac Sim, Isaac Lab, Cosmos, and OSMO to S3, EKS, AWS Batch, SageMaker, EC2, and IoT Greengrass (Jetson deployment), with one Terraform module per component that can be adopted one at a time. Open formats are used: Zarr→LeRobot for data, ONNX and ROS 2 at the edge. Code: [aws-samples repository](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws).
 
 **Scope to check**: Official reference architecture. The article itself says it provides "infrastructure patterns, not finished robot behaviors." The GR00T example uses 27 UR3 pick-and-place demonstrations as a smoke test, and "hours rather than weeks" is AWS's own claim. Requires GPU quota (SageMaker and EC2), an NGC API key, and a Hugging Face token; tear down after the lab to stop costs.
 

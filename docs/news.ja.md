@@ -1,5 +1,5 @@
 ---
-ko_hash: 234a70cac972e046ffd9c0553911004684be4c5b
+ko_hash: feb0115a60f08fdd33887096e993d065df000b40
 ---
 # 新着情報
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-11-20 | [Hugging Face LeRobot で Amazon SageMaker AI 上の VLA モデルを学習する](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe —— 欧州 Physical AI 創業者 500 人調査](#built-in-europe) | [経営層ブリーフィング](exec.md) |
 | 2026-11-12 | [RobCo のビジョンパイプライン —— Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -33,6 +34,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## Hugging Face LeRobot で Amazon SageMaker AI 上の VLA モデルを学習する { #lerobot-vla-sagemaker }
+
+**発行日: 2026-11-20 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/train-vla-models-with-hugging-face-lerobot-on-amazon-sagemaker-ai/) `[4]` · ⏳ 原文照合待ち(自動スキャン 2026-11-28)**
+
+Hugging Face LeRobot フレームワークを使って VLA[^vla] ポリシーを Amazon SageMaker AI 上で事後学習するリファレンスを紹介する。1つのコンテナイメージ(AWS PyTorch DLC 2.10 + LeRobot 0.6.1)と1つのエントリーポイントスクリプトが、SageMaker Training Jobs(単一・複数 GPU、EFA、マネージド Spot、チェックポイント再開)と SageMaker HyperPod EKS(Kubeflow PyTorchJob)の両方の経路をサポートし、NVIDIA GR00T N1.7・π0.5・ACT 用のプリセットを提供する。コードは [aws-samples/generative-ai-on-amazon-sagemaker](https://github.com/aws-samples/generative-ai-on-amazon-sagemaker/tree/main/examples/lerobot-vla-training-sagemaker) リポジトリで公開されている(付随する PR は 2026-11-17 にマージ済み)。
+
+**読む際に確認すべき範囲**: AWS公式のリファレンスガイド(アーキテクチャ・コード中心)で、公開 GitHub リポジトリであり、アカウントチーム限定の経路ではない。GR00T・π0.5 バックボーンはアクセス権限付きの Hugging Face トークンが必要で、ACT は不要と案内されている。実際の顧客本番導入事例や実機成功率の数値は示されていない —— これは学習パイプラインのガイドであり、性能ベンチマークの記事ではない。今回のセッションは全域egress遮断により原文に直接アクセスできず、発行日は検索エンジンの索引タイミングから推定した(2026-11-20前後、付随するGitHub PRは2026-11-17にマージ済み) —— 正確な発行日はownerによる原文照合が必要。
+
+**次のアクション**: P2 モデル学習・ワークショップの π0 読解パス —— [P2](pillar-2.md) · [π0](workshops.md#pi0-guide)。
 
 ## Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント { #fleet-task-planning }
 
@@ -108,7 +119,7 @@ VAMS は AWS Physical AI・PACE チームによるオープンソースの 3D/�
 
 **公開日: 2026-10-07 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/introducing-aws-physical-ai-toolchain/) `[3]`**
 
-データ収集から合成データ、学習、シミュレーション検証、エッジ展開までの Physical AI 開発サイクルを AWS で回すためのリファレンスアーキテクチャ・IaC・デプロイ自動化の集合です。NVIDIA GR00T（VLA[^vla] 学習）・Isaac Sim・Isaac Lab・Cosmos・OSMO を S3・EKS・AWS Batch・SageMaker・EC2・IoT Greengrass（Jetson 展開）につなぎ、コンポーネントごとの Terraform モジュールを一つずつ導入できます。データは Zarr→LeRobot、エッジは ONNX・ROS 2 などの公開フォーマットを使います。コード：[aws-samples リポジトリ](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws)。
+データ収集から合成データ、学習、シミュレーション検証、エッジ展開までの Physical AI 開発サイクルを AWS で回すためのリファレンスアーキテクチャ・IaC・デプロイ自動化の集合です。NVIDIA GR00T（VLA 学習）・Isaac Sim・Isaac Lab・Cosmos・OSMO を S3・EKS・AWS Batch・SageMaker・EC2・IoT Greengrass（Jetson 展開）につなぎ、コンポーネントごとの Terraform モジュールを一つずつ導入できます。データは Zarr→LeRobot、エッジは ONNX・ROS 2 などの公開フォーマットを使います。コード：[aws-samples リポジトリ](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws)。
 
 **確認する範囲**: 公式リファレンスアーキテクチャです。記事自身が「完成したロボット動作ではなくインフラパターン」と明言しています。GR00T の例は UR3 pick-and-place のデモ 27 件で動作確認用であり、「数週間ではなく数時間」は AWS 側の説明です。GPU クォータ（SageMaker・EC2）、NGC API キー、Hugging Face トークンが必要で、実習後はクリーンアップ（tear down）しないと費用が止まりません。
 

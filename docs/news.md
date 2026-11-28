@@ -12,6 +12,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 
 | 발행일 | 자료 | 연결 |
 |---|---|---|
+| 2026-11-20 | [Hugging Face LeRobot으로 SageMaker AI에서 VLA 모델 학습하기](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 자율 플릿 운영 — 여러 로봇에 과업 배분하는 에이전트](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe — 유럽 Physical AI 창업가 500명 설문](#built-in-europe) | [경영진 브리핑](exec.md) |
 | 2026-11-12 | [RobCo의 비전 파이프라인 — Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -30,6 +31,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 | 2026-07-31 | [OpenUSD·SDMA 산업용 디지털 트윈 구현](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse와 AWS — 엣지 추론과 클라우드 지능 결합](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config의 로봇 학습 데이터 증강](#config) | [P1](pillar-1.md) |
+
+## Hugging Face LeRobot으로 SageMaker AI에서 VLA 모델 학습하기 { #lerobot-vla-sagemaker }
+
+**발행일: 2026-11-20 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/train-vla-models-with-hugging-face-lerobot-on-amazon-sagemaker-ai/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-11-28)**
+
+Hugging Face LeRobot 프레임워크로 VLA[^vla] 정책을 Amazon SageMaker AI에서 사후학습하는 레퍼런스를 소개한다. 하나의 컨테이너 이미지(AWS PyTorch DLC 2.10 + LeRobot 0.6.1)와 하나의 진입점 스크립트로 SageMaker Training Jobs(단일·다중 GPU, EFA, 매니지드 Spot, 체크포인트 재개)와 SageMaker HyperPod EKS(Kubeflow PyTorchJob) 두 경로를 모두 지원하며, NVIDIA GR00T N1.7·π0.5·ACT용 프리셋을 제공한다. 코드는 [aws-samples/generative-ai-on-amazon-sagemaker](https://github.com/aws-samples/generative-ai-on-amazon-sagemaker/tree/main/examples/lerobot-vla-training-sagemaker) 저장소에 공개되어 있다(동반 PR 2026-11-17 머지).
+
+**읽을 때 확인할 범위**: AWS 공식 레퍼런스 가이드(아키텍처·코드 중심)로, 공개 GitHub 저장소다 — 계정팀 전용 경로가 아니다. GR00T·π0.5 백본은 Hugging Face 토큰과 접근 권한이 필요하고 ACT는 필요 없다고 안내한다. 실제 고객 프로덕션 배포 사례나 실기 성공률 수치는 제시되지 않는다 — 학습 파이프라인 가이드이지 성능 벤치마크 글이 아니다. 이번 세션은 전역 egress 차단으로 원문에 직접 접속하지 못해 검색엔진 색인 시점 기준으로 발행일을 추정했다(2026-11-20 전후, 동반 GitHub PR은 2026-11-17 머지) — 정확한 발행일은 owner의 원문 대조가 필요하다.
+
+**다음 액션**: P2 모델 학습 · 워크숍의 π0 읽기 경로 — [P2](pillar-2.md) · [π0](workshops.md#pi0-guide).
 
 ## Physical AI 자율 플릿 운영 — 여러 로봇에 과업 배분하는 에이전트 { #fleet-task-planning }
 
@@ -105,7 +116,7 @@ VAMS는 AWS Physical AI·PACE 팀이 만든 오픈소스 3D/공간 자산 관리
 
 **발행일: 2026-10-07 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/introducing-aws-physical-ai-toolchain/) `[3]`**
 
-데이터 수집부터 합성 데이터, 학습, 시뮬레이션 검증, 엣지 배포까지 Physical AI 개발 주기를 AWS에서 돌리기 위한 레퍼런스 아키텍처·IaC·배포 자동화 모음이다. NVIDIA GR00T(VLA[^vla] 학습)·Isaac Sim·Isaac Lab·Cosmos·OSMO를 S3·EKS·AWS Batch·SageMaker·EC2·IoT Greengrass(Jetson 배포)에 연결하고, 구성 요소별 Terraform 모듈을 하나씩 도입할 수 있다. 데이터는 Zarr→LeRobot, 엣지는 ONNX·ROS 2 같은 공개 포맷을 쓴다. 코드: [aws-samples 저장소](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws).
+데이터 수집부터 합성 데이터, 학습, 시뮬레이션 검증, 엣지 배포까지 Physical AI 개발 주기를 AWS에서 돌리기 위한 레퍼런스 아키텍처·IaC·배포 자동화 모음이다. NVIDIA GR00T(VLA 학습)·Isaac Sim·Isaac Lab·Cosmos·OSMO를 S3·EKS·AWS Batch·SageMaker·EC2·IoT Greengrass(Jetson 배포)에 연결하고, 구성 요소별 Terraform 모듈을 하나씩 도입할 수 있다. 데이터는 Zarr→LeRobot, 엣지는 ONNX·ROS 2 같은 공개 포맷을 쓴다. 코드: [aws-samples 저장소](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws).
 
 **읽을 때 확인할 범위**: 공식 레퍼런스 아키텍처. 글 스스로 "완성된 로봇 동작이 아니라 인프라 패턴"이라고 밝힌다. GR00T 예제는 UR3 pick-and-place 시연 27개로 동작 확인용이며, "몇 주가 아니라 몇 시간"은 AWS 측 설명이다. GPU 할당량(SageMaker·EC2), NGC API 키, Hugging Face 토큰이 필요하고 실습 후 정리(tear down)를 해야 비용이 멈춘다.
 

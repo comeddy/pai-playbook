@@ -1,5 +1,5 @@
 ---
-ko_hash: 234a70cac972e046ffd9c0553911004684be4c5b
+ko_hash: feb0115a60f08fdd33887096e993d065df000b40
 ---
 # 新消息
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-11-20 | [用 Hugging Face LeRobot 在 Amazon SageMaker AI 上训练 VLA 模型](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe —— 欧洲 500 名 Physical AI 创始人调查](#built-in-europe) | [高管简报](exec.md) |
 | 2026-11-12 | [RobCo 的视觉流水线 —— Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -33,6 +34,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## 用 Hugging Face LeRobot 在 Amazon SageMaker AI 上训练 VLA 模型 { #lerobot-vla-sagemaker }
+
+**发布日期：2026-11-20 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/train-vla-models-with-hugging-face-lerobot-on-amazon-sagemaker-ai/) `[4]` · ⏳ 待原文核对（自动扫描 2026-11-28）**
+
+介绍了用 Hugging Face LeRobot 框架在 Amazon SageMaker AI 上对 VLA[^vla] 策略进行后训练的参考方案。一个容器镜像（AWS PyTorch DLC 2.10 + LeRobot 0.6.1）和一个入口脚本同时支持 SageMaker Training Jobs（单/多 GPU、EFA、托管 Spot、断点续训）与 SageMaker HyperPod EKS（Kubeflow PyTorchJob）两条路径，并提供 NVIDIA GR00T N1.7、π0.5、ACT 的预设配置。代码公开在 [aws-samples/generative-ai-on-amazon-sagemaker](https://github.com/aws-samples/generative-ai-on-amazon-sagemaker/tree/main/examples/lerobot-vla-training-sagemaker) 仓库（配套 PR 已于 2026-11-17 合并）。
+
+**阅读时请确认的范围**：这是一篇官方 AWS 参考指南（以架构·代码为主），公开 GitHub 仓库，并非仅限客户团队的内部路径。文中说明 GR00T·π0.5 骨干需要获得授权的 Hugging Face 令牌，ACT 则不需要。文中未给出真实客户生产部署案例或实机成功率数据——这是一篇训练流水线指南，不是性能基准测试文章。本次会话因全局 egress 封锁无法直接访问原文，发布日期按搜索引擎索引时点推测（约 2026-11-20 前后；配套 GitHub PR 已于 2026-11-17 合并）——确切日期需 owner 对照原文确认。
+
+**下一步行动**：P2 模型训练 · π0 工作坊阅读路径 —— [P2](pillar-2.md) · [π0](workshops.md#pi0-guide)。
 
 ## Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体 { #fleet-task-planning }
 
@@ -108,7 +119,7 @@ VAMS 是 AWS Physical AI·PACE 团队打造的开源 3D/空间资产管理加速
 
 **发布日期: 2026-10-07 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/introducing-aws-physical-ai-toolchain/) `[3]`**
 
-在 AWS 上运行从数据采集、合成数据、训练、仿真验证到边缘部署的 Physical AI 开发周期的参考架构、IaC 与部署自动化集合。它将 NVIDIA GR00T（VLA[^vla] 训练）、Isaac Sim、Isaac Lab、Cosmos、OSMO 连接到 S3、EKS、AWS Batch、SageMaker、EC2、IoT Greengrass（Jetson 部署），每个组件对应一个 Terraform 模块，可逐个引入。数据使用 Zarr→LeRobot，边缘使用 ONNX、ROS 2 等开放格式。代码：[aws-samples 仓库](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws)。
+在 AWS 上运行从数据采集、合成数据、训练、仿真验证到边缘部署的 Physical AI 开发周期的参考架构、IaC 与部署自动化集合。它将 NVIDIA GR00T（VLA 训练）、Isaac Sim、Isaac Lab、Cosmos、OSMO 连接到 S3、EKS、AWS Batch、SageMaker、EC2、IoT Greengrass（Jetson 部署），每个组件对应一个 Terraform 模块，可逐个引入。数据使用 Zarr→LeRobot，边缘使用 ONNX、ROS 2 等开放格式。代码：[aws-samples 仓库](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws)。
 
 **阅读范围**: 官方参考架构。文章自述提供的是"基础设施模式，而非完成的机器人行为"。GR00T 示例使用 27 条 UR3 pick-and-place 演示，用于确认能否运行；"数小时而非数周"是 AWS 方面的说法。需要 GPU 配额（SageMaker 与 EC2）、NGC API 密钥和 Hugging Face 令牌，实验后须执行清理（tear down）以停止计费。
 
