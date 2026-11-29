@@ -12,6 +12,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 
 | 발행일 | 자료 | 연결 |
 |---|---|---|
+| 2026-11-24 | [AWS re:Invent 2026에서 만나는 Physical AI](#reinvent-2026-post) | [re:Invent 세션](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot으로 SageMaker AI에서 VLA 모델 학습하기](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 자율 플릿 운영 — 여러 로봇에 과업 배분하는 에이전트](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe — 유럽 Physical AI 창업가 500명 설문](#built-in-europe) | [경영진 브리핑](exec.md) |
@@ -31,6 +32,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 | 2026-07-31 | [OpenUSD·SDMA 산업용 디지털 트윈 구현](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse와 AWS — 엣지 추론과 클라우드 지능 결합](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config의 로봇 학습 데이터 증강](#config) | [P1](pillar-1.md) |
+
+## AWS re:Invent 2026에서 만나는 Physical AI { #reinvent-2026-post }
+
+**발행일: 2026-11-24 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-11-29)**
+
+AWS Physical AI·로보틱스·자율 시스템 전문 조직(WWSO)이 re:Invent 2026(11/30~12/4, 라스베이거스) 현장에서 진행하는 세션·핸즈온 워크숍·chalk talk·라이브 데모를 소개하는 행사 공지 글이다. Expo 플로어의 Physical AI Showcase(자율 모바일 로봇, 실시간 디지털 트윈, 지연 100ms 이하 엣지 디바이스, 스타트업 쇼케이스)와 AI League 부스의 로보틱스 핸즈온 데모, 건설·부동산 업계 패널·라운드테이블 등 세션 카탈로그에는 없는 현장 콘텐츠를 함께 다룬다.
+
+**읽을 때 확인할 범위**: 행사 전 공지 글로, 세션 코드·시간·장소는 바뀔 수 있다고 원문 스스로 밝힌다 — 현장 공식 카탈로그에서 재확인이 필요하다. 이 페이지의 기존 [re:Invent 2026 세션 목록](#reinvent-2026)은 이벤트 카탈로그를 직접 훑어 추린 상세 세션 표이고, 이 글은 AWS Physical AI 팀이 직접 큐레이션한 현장 콘텐츠(Expo 쇼케이스·부스 데모·업계 라운드테이블 등 카탈로그에 없는 요소) 소개여서 중복이 아니다. 실측 성능 수치나 고객 프로덕션 사례는 없다. 이번 세션은 전역 egress 차단으로 aws.amazon.com 원문에 직접 접속하지 못해 검색 스니펫(저자 Dario Macagnano, 2026-11-24)으로 교차 확인했다 — owner의 원문 대조가 필요하다.
+
+**다음 액션**: 기존 [re:Invent 2026 세션 목록](#reinvent-2026)과 함께 참고.
 
 ## Hugging Face LeRobot으로 SageMaker AI에서 VLA 모델 학습하기 { #lerobot-vla-sagemaker }
 

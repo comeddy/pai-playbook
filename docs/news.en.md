@@ -1,5 +1,5 @@
 ---
-ko_hash: feb0115a60f08fdd33887096e993d065df000b40
+ko_hash: a74502ffc087c3ac5b203050a8f125e91a48e492
 ---
 # News
 
@@ -15,6 +15,7 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-11-24 | [Physical AI at AWS re:Invent 2026](#reinvent-2026-post) | [re:Invent sessions](#reinvent-2026) |
 | 2026-11-20 | [Train VLA models with Hugging Face LeRobot on Amazon SageMaker AI](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI autonomous fleet operations — an agent that assigns tasks across robots](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe — a survey of 500 Physical AI founders](#built-in-europe) | [Executive Brief](exec.md) |
@@ -34,6 +35,16 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## Physical AI at AWS re:Invent 2026 { #reinvent-2026-post }
+
+**Published: 2026-11-24 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026/) `[4]` · ⏳ Pending primary-source review (auto-scan 2026-11-29)**
+
+An event-preview post from the AWS Worldwide Specialist Organization (WWSO) for Physical AI, Robotics & Autonomous Systems introducing its sessions, hands-on workshops, chalk talks, and live demos at re:Invent 2026 (Nov 30–Dec 4, Las Vegas). It also covers floor content not in the session catalog: the Physical AI Showcase on the Expo floor (autonomous mobile robots, real-time digital twins, sub-100ms-latency edge devices, a startup showcase), a hands-on robotics demo at the AI League booth, and construction/real-estate industry panels and roundtables.
+
+**What to check when reading**: a pre-event announcement — the post itself notes session codes, times, and locations can change, so confirm against the live on-site catalog. This page's existing [re:Invent 2026 session list](#reinvent-2026) is a detailed table hand-picked from the full event catalog, while this post is the AWS Physical AI team's own curation of floor content (Expo showcase, booth demos, industry roundtables) not covered by the catalog — the two don't overlap. No measured performance figures or customer production cases are given. This session could not reach the original post directly (global egress block) and cross-checked via search-engine snippets (byline Dario Macagnano, 2026-11-24) — the owner should confirm against the primary source.
+
+**Next action**: Read alongside the existing [re:Invent 2026 session list](#reinvent-2026).
 
 ## Train VLA models with Hugging Face LeRobot on Amazon SageMaker AI { #lerobot-vla-sagemaker }
 

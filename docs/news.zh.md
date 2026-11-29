@@ -1,5 +1,5 @@
 ---
-ko_hash: feb0115a60f08fdd33887096e993d065df000b40
+ko_hash: a74502ffc087c3ac5b203050a8f125e91a48e492
 ---
 # 新消息
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-11-24 | [AWS re:Invent 2026 上的 Physical AI](#reinvent-2026-post) | [re:Invent 场次](#reinvent-2026) |
 | 2026-11-20 | [用 Hugging Face LeRobot 在 Amazon SageMaker AI 上训练 VLA 模型](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe —— 欧洲 500 名 Physical AI 创始人调查](#built-in-europe) | [高管简报](exec.md) |
@@ -34,6 +35,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## AWS re:Invent 2026 上的 Physical AI { #reinvent-2026-post }
+
+**发布日期: 2026-11-24 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026/) `[4]` · ⏳ 待核对原文 (自动扫描 2026-11-29)**
+
+AWS Physical AI、机器人与自主系统专家组织（WWSO）发布的活动预告文章，介绍其在 re:Invent 2026（11/30–12/4，拉斯维加斯）现场的场次、动手实践工作坊、chalk talk 与现场演示。文章还涵盖场次目录之外的展会内容：Expo 展区的 Physical AI Showcase（自主移动机器人、实时数字孪生、延迟低于 100ms 的边缘设备、创业公司展示）、AI League 展位的机器人动手演示，以及建筑·房地产行业的专题讨论与圆桌会议。
+
+**阅读时需确认的范围**: 这是一篇活动前的预告文章——原文自己说明场次编号、时间与地点可能变动，需以现场官方目录为准再次确认。本页已有的 [re:Invent 2026 场次列表](#reinvent-2026) 是从完整活动目录中逐一挑选出的详细表格，而这篇文章是 AWS Physical AI 团队自己策划的现场内容（Expo 展示、展位演示、行业圆桌等目录中没有的部分）——两者并不重复。文中没有给出实测性能数字或客户生产案例。本次会话因全局 egress 封锁无法直接访问 aws.amazon.com 原文，通过搜索引擎摘要（作者 Dario Macagnano，2026-11-24）交叉确认——仍需 owner 核对原文。
+
+**下一步行动**: 与现有的 [re:Invent 2026 场次列表](#reinvent-2026) 一并参考。
 
 ## 用 Hugging Face LeRobot 在 Amazon SageMaker AI 上训练 VLA 模型 { #lerobot-vla-sagemaker }
 

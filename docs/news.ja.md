@@ -1,5 +1,5 @@
 ---
-ko_hash: feb0115a60f08fdd33887096e993d065df000b40
+ko_hash: a74502ffc087c3ac5b203050a8f125e91a48e492
 ---
 # 新着情報
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-11-24 | [AWS re:Invent 2026 で出会う Physical AI](#reinvent-2026-post) | [re:Invent セッション](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot で Amazon SageMaker AI 上の VLA モデルを学習する](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe —— 欧州 Physical AI 創業者 500 人調査](#built-in-europe) | [経営層ブリーフィング](exec.md) |
@@ -34,6 +35,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## AWS re:Invent 2026 で出会う Physical AI { #reinvent-2026-post }
+
+**公開日: 2026-11-24 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026/) `[4]` · ⏳ 原文照合待ち（自動スキャン 2026-11-29）**
+
+AWS Physical AI・ロボティクス・自律システム専門組織（WWSO）が、re:Invent 2026（11/30~12/4、ラスベガス）現地で行うセッション・ハンズオンワークショップ・chalk talk・ライブデモを紹介するイベント告知記事。セッションカタログにはない現地コンテンツ——Expoフロアの Physical AI Showcase（自律移動ロボット、リアルタイムデジタルツイン、遅延100ms未満のエッジデバイス、スタートアップショーケース）、AI League ブースのロボティクスハンズオンデモ、建設・不動産業界のパネル・ラウンドテーブル——も扱う。
+
+**読む際に確認する範囲**: イベント前の告知記事で、セッションコード・時間・場所は変更され得ると原文自身が述べている——現地の公式カタログでの再確認が必要。本ページ既存の [re:Invent 2026 セッション一覧](#reinvent-2026) はイベントカタログを直接見て選んだ詳細なセッション表であり、この記事は AWS Physical AI チーム自身がキュレーションした現地コンテンツ（Expoショーケース・ブースデモ・業界ラウンドテーブルなどカタログにない要素）紹介のため重複しない。実測の性能数値や顧客の本番導入事例はない。このセッションはグローバルな egress 遮断により aws.amazon.com の原文に直接アクセスできず、検索エンジンのスニペット（著者 Dario Macagnano、2026-11-24）で相互確認した——owner による原文照合が必要。
+
+**次のアクション**: 既存の [re:Invent 2026 セッション一覧](#reinvent-2026) と合わせて参照。
 
 ## Hugging Face LeRobot で Amazon SageMaker AI 上の VLA モデルを学習する { #lerobot-vla-sagemaker }
 
