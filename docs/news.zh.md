@@ -1,5 +1,5 @@
 ---
-ko_hash: a74502ffc087c3ac5b203050a8f125e91a48e492
+ko_hash: 6936be90570fabfebdf49762852979757d294984
 ---
 # 新消息
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-11-30 | [从 VR 遥操作到可扩展的 Physical AI 数据生成](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 上的 Physical AI](#reinvent-2026-post) | [re:Invent 场次](#reinvent-2026) |
 | 2026-11-20 | [用 Hugging Face LeRobot 在 Amazon SageMaker AI 上训练 VLA 模型](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -35,6 +36,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## 从 VR 遥操作到可扩展的 Physical AI 数据生成 { #vr-teleop-data-gen }
+
+**发布日期: 2026-11-30 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/from-vr-teleoperation-to-scalable-physical-ai-data-generation/) `[4]` · ⏳ 待与原文对照（自动扫描 2026-12-04）**
+
+作者 Mona Fathollahi 是 AWS PACE 团队的 Solutions Prototyper。文章介绍了一个将"机器人交互采集"与"视觉渲染"分离、以降低机器人示范（遥操作）数据采集成本的两阶段流程。第一阶段是基于 VR 的示范采集：Python 遥操作桥读取物理主控臂（leader arm）的关节角度并流式传输到 Unity。第二阶段是在 AWS 上的可扩展渲染：将 Unity 搭建的虚拟工作空间在 Blender 中重建后，再渲染录制的片段。所有实验均使用 us-west-2 区域的 EC2 g5.xlarge 实例。
+
+**阅读时需确认的范围**：官方 AWS 技术文章（以架构·流程说明为主）。本次会话（全局 egress 阻断，无法直接访问 aws.amazon.com）未能确认代码是公开仓库还是仅限客户团队路径——需要 owner 核对原文确认。渲染成本、吞吐量、数据采集速度的具体数字未出现在本次会话获取的搜索摘要中，因此不在此处杜撰。文章描述的是 Unity·Blender 上的示范采集·渲染流程，不涉及用该数据训练出的策略在实机上的成功率，也没有客户生产案例。🔗 本次会话因全局 egress 阻断（curl HTTP 000，WebFetch aws.amazon.com ENOTFOUND）无法直接访问原文或做 curl 200 验证，改用 WebSearch 交叉核实——链接未验证（egress）。
+
+**下一步行动**：P1 数据采集·生成 · 与现有 CloudXR 6 遥操作条目相连 — [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6)。
 
 ## AWS re:Invent 2026 上的 Physical AI { #reinvent-2026-post }
 

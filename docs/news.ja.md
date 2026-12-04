@@ -1,5 +1,5 @@
 ---
-ko_hash: a74502ffc087c3ac5b203050a8f125e91a48e492
+ko_hash: 6936be90570fabfebdf49762852979757d294984
 ---
 # 新着情報
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-11-30 | [VRテレオペレーションからスケーラブルなPhysical AIデータ生成へ](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 で出会う Physical AI](#reinvent-2026-post) | [re:Invent セッション](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot で Amazon SageMaker AI 上の VLA モデルを学習する](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -35,6 +36,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## VRテレオペレーションからスケーラブルなPhysical AIデータ生成へ { #vr-teleop-data-gen }
+
+**公開日: 2026-11-30 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/from-vr-teleoperation-to-scalable-physical-ai-data-generation/) `[4]` · ⏳ 原文照合待ち（自動スキャン 2026-12-04）**
+
+AWS PACEチームのSolutions PrototyperであるMona Fathollahi氏による記事で、ロボットのデモンストレーション（テレオペレーション）データ収集のコストを下げるため、「ロボットのインタラクション取得」と「ビジュアルレンダリング」を分離する2段階パイプラインを紹介する。第1段階はVRベースのデモ取得で、Pythonのテレオペレーションブリッジが物理的なリーダーアーム(leader arm)の関節角度を読み取ってUnityにストリーミングする。第2段階はAWS上でのスケーラブルなレンダリングで、Unityで作ったワークスペースをBlenderで再構築したうえで記録したエピソードをレンダリングする。すべての実験はus-west-2リージョンのEC2 g5.xlargeインスタンスを使用する。
+
+**読む際に確認すべき範囲**: AWS公式の技術記事（アーキテクチャ・パイプライン中心）。コードが公開リポジトリかアカウントチーム限定の経路かは、今回のセッション(グローバルなegress遮断でaws.amazon.comに直接アクセスできず)では確認できなかった — ownerによる原文照合が必要。レンダリングコスト・スループット・データ収集速度の具体的な数値は今回のセッションで得た検索要約に現れないため、ここでは記載しない。UnityとBlender上のデモ取得・レンダリングパイプラインの説明であり、このデータで学習したポリシーの実機成功率や顧客の本番導入事例は扱わない。🔗 今回のセッションはグローバルなegress遮断(curl HTTP 000、WebFetch aws.amazon.com ENOTFOUND)により原文への直接アクセス・curl 200検証ができず、WebSearchでの照合に代えた — リンク未検証(egress)。
+
+**次のアクション**: P1データ収集・生成 · 既存のCloudXR 6テレオペレーション項目と接続 — [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6)。
 
 ## AWS re:Invent 2026 で出会う Physical AI { #reinvent-2026-post }
 

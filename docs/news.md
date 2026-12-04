@@ -12,6 +12,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 
 | 발행일 | 자료 | 연결 |
 |---|---|---|
+| 2026-11-30 | [VR 텔레옵으로 확장 가능한 Physical AI 데이터 생성하기](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026에서 만나는 Physical AI](#reinvent-2026-post) | [re:Invent 세션](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot으로 SageMaker AI에서 VLA 모델 학습하기](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI 자율 플릿 운영 — 여러 로봇에 과업 배분하는 에이전트](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -32,6 +33,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 | 2026-07-31 | [OpenUSD·SDMA 산업용 디지털 트윈 구현](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse와 AWS — 엣지 추론과 클라우드 지능 결합](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config의 로봇 학습 데이터 증강](#config) | [P1](pillar-1.md) |
+
+## VR 텔레옵으로 확장 가능한 Physical AI 데이터 생성하기 { #vr-teleop-data-gen }
+
+**발행일: 2026-11-30 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/from-vr-teleoperation-to-scalable-physical-ai-data-generation/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-04)**
+
+AWS PACE 팀 Solutions Prototyper Mona Fathollahi가 쓴 글로, 로봇 시연(텔레옵) 데이터 수집 비용을 낮추기 위해 "로봇 상호작용 포착"과 "시각적 렌더링"을 분리하는 2단계 파이프라인을 소개한다. 1단계는 VR 기반 시연 포착으로, Python 텔레옵 브리지가 물리적 리더 암(leader arm)의 조인트 각도를 읽어 Unity로 스트리밍한다. 2단계는 AWS에서의 확장 가능한 렌더링으로, Unity로 만든 가상 워크스페이스를 Blender로 다시 구성한 뒤 기록된 에피소드를 렌더링한다. 모든 실험은 us-west-2 리전의 EC2 g5.xlarge 인스턴스를 사용한다.
+
+**읽을 때 확인할 범위**: AWS 공식 기술 글(아키텍처·파이프라인 설명 중심). 공개 저장소 여부는 이번 세션(전역 egress 차단으로 aws.amazon.com 직접 접속 불가)에서 확인하지 못했다 — 공개 코드인지 계정팀 전용 경로인지는 owner의 원문 대조가 필요하다. 렌더링 비용·처리량·데이터 수집 속도의 구체적 수치는 이번 세션이 확보한 검색 요약에 나타나지 않아 임의로 적지 않는다. Unity·Blender 상의 시연 포착·렌더링 파이프라인 설명이며, 이렇게 만든 데이터로 학습한 정책의 실기 성공률이나 고객 프로덕션 사례는 다루지 않는다. 🔗 이번 세션은 전역 egress 차단(curl HTTP 000, WebFetch aws.amazon.com ENOTFOUND)으로 원문 1차 접속·링크 200 검증이 불가해 WebSearch 교차 확인으로 대체했다 — 링크 미검증(egress).
+
+**다음 액션**: P1 데이터 수집·생성 · 기존 CloudXR 6 텔레옵 항목과 연결 — [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6).
 
 ## AWS re:Invent 2026에서 만나는 Physical AI { #reinvent-2026-post }
 

@@ -1,5 +1,5 @@
 ---
-ko_hash: a74502ffc087c3ac5b203050a8f125e91a48e492
+ko_hash: 6936be90570fabfebdf49762852979757d294984
 ---
 # News
 
@@ -15,6 +15,7 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-11-30 | [From VR Teleoperation to Scalable Physical-AI Data Generation](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [Physical AI at AWS re:Invent 2026](#reinvent-2026-post) | [re:Invent sessions](#reinvent-2026) |
 | 2026-11-20 | [Train VLA models with Hugging Face LeRobot on Amazon SageMaker AI](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
 | 2026-11-18 | [Physical AI autonomous fleet operations — an agent that assigns tasks across robots](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -35,6 +36,16 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## From VR Teleoperation to Scalable Physical-AI Data Generation { #vr-teleop-data-gen }
+
+**Published: 2026-11-30 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/from-vr-teleoperation-to-scalable-physical-ai-data-generation/) `[4]` · ⏳ Pending primary-source review (auto-scan 2026-12-04)**
+
+Written by Mona Fathollahi, a Solutions Prototyper on the AWS PACE team, this post introduces a two-stage pipeline that splits "robot-interaction capture" from "visual rendering" to lower the cost of collecting robot demonstration (teleoperation) data. Stage 1 is VR-based demonstration capture: a Python teleoperation bridge reads joint angles from a physical leader arm and streams them to Unity. Stage 2 is scalable rendering on AWS: the Unity-built virtual workspace is rebuilt in Blender, then the recorded episode is rendered. All experiments use EC2 g5.xlarge instances in the us-west-2 Region.
+
+**What to check when reading**: an official AWS technical post (architecture/pipeline focus). This session could not confirm whether the code is a public repo or an account-team-only path (global egress block prevented direct access to aws.amazon.com) — the owner should confirm against the primary source. Specific figures for rendering cost, throughput, or data-collection speed do not appear in the search summaries this session could gather, so none are stated here. The post describes a demonstration-capture/rendering pipeline on Unity/Blender; it does not cover real-hardware success rates for policies trained on this data, or customer production cases. 🔗 This session could not reach the primary source or run a curl 200 check (global egress block: curl HTTP 000, WebFetch aws.amazon.com ENOTFOUND) and substituted WebSearch cross-checking — link unverified (egress).
+
+**Next action**: P1 data collection/generation · connects to the existing CloudXR 6 teleoperation entry — [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6).
 
 ## Physical AI at AWS re:Invent 2026 { #reinvent-2026-post }
 
