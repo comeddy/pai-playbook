@@ -1,5 +1,5 @@
 ---
-ko_hash: 6936be90570fabfebdf49762852979757d294984
+ko_hash: f1649f6baadbc60f949982214a940ede2ef5b725
 ---
 # News
 
@@ -15,6 +15,7 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-12-05 | [AWS re:Invent 2026 Physical AI Recap](#reinvent-2026-recap) | [re:Invent sessions](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [From VR Teleoperation to Scalable Physical-AI Data Generation](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [Physical AI at AWS re:Invent 2026](#reinvent-2026-post) | [re:Invent sessions](#reinvent-2026) |
 | 2026-11-20 | [Train VLA models with Hugging Face LeRobot on Amazon SageMaker AI](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
@@ -36,6 +37,16 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## AWS re:Invent 2026 Physical AI Recap { #reinvent-2026-recap }
+
+**Published: 2026-12-05 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/) `[4]` · ⏳ Pending primary-source review (auto-scan 2026-12-09)**
+
+A recap post published after re:Invent 2026 (11/30–12/4) summarizing Physical AI announcements, sessions, and exhibits. It revisits the 40-plus sessions built around the AWS Physical AI Toolchain (released 2026-10) and the startup showcase featuring RLWRLD and others, and announces the third cohort of the Physical AI Fellowship with MassRobotics and NVIDIA (applications opened 2026-11-30, closing 2027-01-29). Coverage also quotes CEO Matt Garman saying AWS plans to add 2 million more NVIDIA GPUs over the next two years to scale physical AI.
+
+**What to check when reading**: an official AWS event recap (session/exhibit summary). The "2 million more GPUs" figure comes from reporting that quotes the CEO's remarks; this session's sources give no concrete rollout timeline or workload breakdown, so none is stated here — read it as a forward-looking executive statement, not a measurement. The Physical AI Fellowship application is a public program run through the MassRobotics website; the post's mention of AWS Forward Deployed Engineering is, as far as is known, delivered only through account teams — not public self-service. Any demo performance figures from the startup showcase are vendor-reported demonstrations, not independent verification. This session could not reach the primary source directly (global egress block: curl HTTP 000, WebFetch aws.amazon.com ENOTFOUND) and substituted WebSearch cross-checking — the publish date is estimated as shortly after the event's close (12/4); the owner should confirm the exact date and figures against the primary source. 🔗 Link unverified (egress).
+
+**Next action**: Cross-reference with the existing [re:Invent 2026 session list](#reinvent-2026) · [AWS Physical AI Toolchain](#toolchain) · the Trainium3/Odyssey entries in [Radar](radar.md).
 
 ## From VR Teleoperation to Scalable Physical-AI Data Generation { #vr-teleop-data-gen }
 

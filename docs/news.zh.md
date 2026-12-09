@@ -1,5 +1,5 @@
 ---
-ko_hash: 6936be90570fabfebdf49762852979757d294984
+ko_hash: f1649f6baadbc60f949982214a940ede2ef5b725
 ---
 # 新消息
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-12-05 | [AWS re:Invent 2026 Physical AI 回顾](#reinvent-2026-recap) | [re:Invent 场次](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [从 VR 遥操作到可扩展的 Physical AI 数据生成](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 上的 Physical AI](#reinvent-2026-post) | [re:Invent 场次](#reinvent-2026) |
 | 2026-11-20 | [用 Hugging Face LeRobot 在 Amazon SageMaker AI 上训练 VLA 模型](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
@@ -36,6 +37,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## AWS re:Invent 2026 Physical AI 回顾 { #reinvent-2026-recap }
+
+**发布日期: 2026-12-05 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/) `[4]` · ⏳ 待原文核对 (自动扫描 2026-12-09)**
+
+这是 re:Invent 2026（11/30–12/4）结束后发布的官方回顾文章，总结了 Physical AI 相关的发布、场次与展示。文章回顾了以 AWS Physical AI Toolchain（2026-10 发布）为核心的 40 多场相关场次，以及包括 RLWRLD 在内的初创企业展示，并介绍了与 MassRobotics、NVIDIA 共同举办的 Physical AI Fellowship 第三期申请（2026-11-30 开放申请，2027-01-29 截止）。报道还引用 CEO Matt Garman 的发言，称 AWS 计划在未来两年再投入 200 万颗 NVIDIA GPU 用于 Physical AI 的扩展。
+
+**阅读时需确认的范围**：这是一篇官方活动回顾文章（以场次·展示总结为主）。"再投入 200 万颗 GPU"的数字来自引用 CEO 发言的报道，本次会话获取的资料中没有具体的部署时间表或工作负载占比，因此不在此处杜撰——应将其读作管理层的前瞻性发言，而非实测数据。Physical AI Fellowship 申请是通过 MassRobotics 网站开放的公开项目；文中提到的 AWS Forward Deployed Engineering 据悉仅通过客户团队提供，并非公开自助服务。初创企业展示中的演示性能数字均为厂商自行展示，并非独立验证。本次会话因全局 egress 阻断（curl HTTP 000，WebFetch aws.amazon.com ENOTFOUND）无法直接访问原文，改用 WebSearch 交叉核实——发布日期按活动结束日（12/4）之后推测，确切日期与具体数字需 owner 核对原文确认。🔗 链接未验证（egress）。
+
+**下一步**：与现有的 [re:Invent 2026 场次列表](#reinvent-2026) · [AWS Physical AI Toolchain](#toolchain) · [Radar](radar.md) 中的 Trainium3/Odyssey 条目相互参照。
 
 ## 从 VR 遥操作到可扩展的 Physical AI 数据生成 { #vr-teleop-data-gen }
 

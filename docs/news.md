@@ -12,6 +12,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 
 | 발행일 | 자료 | 연결 |
 |---|---|---|
+| 2026-12-05 | [AWS re:Invent 2026 Physical AI 리캡](#reinvent-2026-recap) | [re:Invent 세션](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [VR 텔레옵으로 확장 가능한 Physical AI 데이터 생성하기](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026에서 만나는 Physical AI](#reinvent-2026-post) | [re:Invent 세션](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot으로 SageMaker AI에서 VLA 모델 학습하기](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
@@ -33,6 +34,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 | 2026-07-31 | [OpenUSD·SDMA 산업용 디지털 트윈 구현](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse와 AWS — 엣지 추론과 클라우드 지능 결합](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config의 로봇 학습 데이터 증강](#config) | [P1](pillar-1.md) |
+
+## AWS re:Invent 2026 Physical AI 리캡 { #reinvent-2026-recap }
+
+**발행일: 2026-12-05 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-09)**
+
+re:Invent 2026(11/30~12/4) 행사 종료 후 Physical AI 관련 발표·세션·전시를 정리한 공식 리캡 글이다. AWS Physical AI Toolchain(2026-10 공개)을 축으로 한 40여 개 세션과 RLWRLD 등 스타트업 쇼케이스를 되짚고, MassRobotics·NVIDIA와 함께하는 Physical AI Fellowship 3기 지원(2026-11-30 접수 시작, 2027-01-29 마감)을 안내한다. Matt Garman CEO가 향후 2년간 NVIDIA GPU 200만 개를 추가로 Physical AI 스케일링에 투입할 계획이라고 언급했다는 보도도 있다(경영진 발언 인용).
+
+**읽을 때 확인할 범위**: AWS 공식 행사 리캡 글(세션·전시 정리 중심)이다. "GPU 200만 개 추가 투입"은 CEO 발언을 인용한 보도 기준이며 구체적 배치 일정·대상 워크로드 비중은 이번 세션이 확보한 자료에서 확인되지 않아 임의로 적지 않는다 — 실측이 아닌 경영진의 전망 발언으로 읽는다. Physical AI Fellowship 지원은 MassRobotics 웹사이트를 통한 공개 프로그램이고, 글에 언급된 AWS Forward Deployed Engineering은 계정팀을 통해서만 제공된다고 알려져 있다 — 공개 셀프서비스가 아니다. 쇼케이스에 나온 스타트업들의 데모 성능 수치는 모두 벤더 자체 시연이며 독립 검증이 아니다. 이번 세션은 전역 egress 차단(curl HTTP 000, WebFetch aws.amazon.com ENOTFOUND)으로 원문에 직접 접속하지 못해 WebSearch 교차 확인(복수 독립 매체 요약)으로 대체했다 — 발행일은 행사 종료일(12/4) 이후로 추정한 값이며 정확한 날짜·세부 수치는 owner의 원문 대조가 필요하다. 🔗 링크 미검증(egress).
+
+**다음 액션**: 기존 [re:Invent 2026 세션 목록](#reinvent-2026) · [AWS Physical AI Toolchain](#toolchain) · Radar의 Trainium3/Odyssey 항목과 연결 — [Radar](radar.md).
 
 ## VR 텔레옵으로 확장 가능한 Physical AI 데이터 생성하기 { #vr-teleop-data-gen }
 

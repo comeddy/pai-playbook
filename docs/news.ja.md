@@ -1,5 +1,5 @@
 ---
-ko_hash: 6936be90570fabfebdf49762852979757d294984
+ko_hash: f1649f6baadbc60f949982214a940ede2ef5b725
 ---
 # 新着情報
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-12-05 | [AWS re:Invent 2026 Physical AIまとめ](#reinvent-2026-recap) | [re:Invent セッション](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [VRテレオペレーションからスケーラブルなPhysical AIデータ生成へ](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 で出会う Physical AI](#reinvent-2026-post) | [re:Invent セッション](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot で Amazon SageMaker AI 上の VLA モデルを学習する](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
@@ -36,6 +37,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## AWS re:Invent 2026 Physical AI まとめ { #reinvent-2026-recap }
+
+**発行日: 2026-12-05 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/) `[4]` · ⏳ 原文照合待ち(自動スキャン 2026-12-09)**
+
+re:Invent 2026(11/30~12/4)終了後に公開された公式まとめ記事で、Physical AI関連の発表・セッション・展示を振り返る。AWS Physical AI Toolchain(2026-10公開)を軸にした40以上のセッションや、RLWRLDなどのスタートアップショーケースを振り返り、MassRobotics・NVIDIAと共同のPhysical AI Fellowship第3期の募集(2026-11-30募集開始、2027-01-29締切)を案内する。CEOのMatt Garman氏が、今後2年間でPhysical AIのスケーリングのためにNVIDIA GPUをさらに200万基投入する計画だと述べたという報道もある。
+
+**読む際に確認すべき範囲**: AWS公式のイベントまとめ記事(セッション・展示の振り返り中心)。「GPU追加200万基」はCEO発言を引用した報道によるもので、具体的な導入スケジュールや対象ワークロードの内訳は今回のセッションが得た資料に現れないため、ここでは記載しない——実測値ではなく経営陣の見通し発言として読む。Physical AI Fellowshipの応募はMassRobotics公式サイトを通じた公開プログラムであり、記事に出てくるAWS Forward Deployed Engineeringはアカウントチーム経由でのみ提供されると見られる——公開のセルフサービスではない。スタートアップショーケースのデモ性能数値はすべてベンダー自身によるデモであり、独立検証ではない。今回のセッションはグローバルなegress遮断(curl HTTP 000、WebFetch aws.amazon.com ENOTFOUND)により原文に直接アクセスできず、WebSearchでの照合に代えた——発行日はイベント終了日(12/4)以降と推定した値であり、正確な日付・数値はownerによる原文照合が必要。🔗 リンク未検証(egress)。
+
+**次のアクション**: 既存の [re:Invent 2026 セッション一覧](#reinvent-2026) · [AWS Physical AI Toolchain](#toolchain) · Radarの Trainium3/Odyssey 項目と合わせて参照 — [Radar](radar.md)。
 
 ## VRテレオペレーションからスケーラブルなPhysical AIデータ生成へ { #vr-teleop-data-gen }
 
