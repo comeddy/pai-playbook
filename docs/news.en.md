@@ -1,5 +1,5 @@
 ---
-ko_hash: f1649f6baadbc60f949982214a940ede2ef5b725
+ko_hash: 7231a050aa47842424e0a373e8c2c7c25af0f9f0
 ---
 # News
 
@@ -15,6 +15,9 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-12-11 | [Edge-to-cloud AI for the autonomous lab with NVIDIA DAQIRI and AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [AWS Smart Machines — multimodal physical intelligence for autonomous diagnosis and safety monitoring](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
+| 2026-12-08 | [When robot capabilities change but permissions don't — revisiting authorization after a capability shift](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AI Recap](#reinvent-2026-recap) | [re:Invent sessions](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [From VR Teleoperation to Scalable Physical-AI Data Generation](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [Physical AI at AWS re:Invent 2026](#reinvent-2026-post) | [re:Invent sessions](#reinvent-2026) |
@@ -37,6 +40,36 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## Edge-to-cloud AI for the autonomous lab with NVIDIA DAQIRI and AWS { #daqiri-autonomous-lab }
+
+**Published: 2026-12-11 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/edge-to-cloud-ai-for-the-autonomous-lab-with-nvidia-daqiri-and-aws/) `[4]` · ⏳ Pending source verification (auto-scan 2026-12-15)**
+
+Introduces a two-tier loop where NVIDIA DAQIRI processes spectroscopy data in real time at the edge, only flagged anomalies are sent up to AWS for retraining, and the updated model flows back to the edge. The edge hardware is an NVIDIA DGX Spark running DAQIRI plus PyTorch in a container; the edge never holds AWS credentials and reaches AWS only through a tunnel, and larger or recurring training runs go to Amazon SageMaker AI training jobs. The post itself frames this as a "first step" toward a fully autonomous lab.
+
+**Scope to verify when reading**: A joint AWS/NVIDIA technical post (architecture-focused). Whether there is a public repository was not confirmed this session (aws.amazon.com was globally unreachable) — needs owner verification against the source. "First step toward the autonomous lab" is the post's own framing; this session found no throughput/accuracy figures from real lab operation or customer production cases in the material it gathered, so none are invented here. Read the edge-cloud split's claimed latency/cost benefits as design rationale, not a measured benchmark. 🔗 This session hit a global egress block (aws.amazon.com DNS/connection unreachable, curl HTTP 000) and could not reach the source directly or verify the link with a 200 — WebSearch cross-checking was used instead. Link unverified (egress).
+
+**Next action**: P4 edge inference/retraining loop — [P4](pillar-4.md).
+
+## AWS Smart Machines — multimodal physical intelligence for autonomous diagnosis and safety monitoring { #smart-machines }
+
+**Published: 2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/aws-smart-machines-autonomous-diagnosis-for-industrial-fleets/) `[4]` · ⏳ Pending source verification (auto-scan 2026-12-15)**
+
+Introduces "AWS Smart Machines," a reference architecture that adds sensor- and vision-based autonomous diagnosis and real-time safety monitoring to construction/industrial equipment (demoed on a fleet of 20 excavators). AWS IoT Core and IoT SiteWise collect telemetry; when a threshold is breached, a diagnosis agent built on Strands Agents (running on Amazon Bedrock AgentCore) pulls SiteWise telemetry, DynamoDB maintenance records, and manual sections from Bedrock Knowledge Bases to form a root-cause finding, which a voice agent then relays to a field technician by phone. It's presented as an open-source reference implementation (aws-samples) that other equipment makers can adapt.
+
+**Scope to verify when reading**: An official AWS reference architecture/demo post. The 20 excavators are a demo-scale environment, not a live customer fleet — this session found no measured figures (false-alarm rate, diagnosis accuracy, technician validation time) in the material it gathered, so none are invented here. The open-source sample repo (aws-samples/sample-smart-machines-physical-hybrid-ai) was confirmed to exist, but its license and code details were not directly checked this session (global egress block) — needs owner verification against the source. 🔗 This session hit a global egress block to aws.amazon.com (curl HTTP 000, WebFetch ENOTFOUND) and could not reach the source directly or verify the link with a 200 — WebSearch cross-checking was used instead. Link unverified (egress).
+
+**Next action**: P4 edge deployment/field fleet operations · P5 agent orchestration (Bedrock AgentCore) — [P4](pillar-4.md) · [P5](pillar-5.md).
+
+## When robot capabilities change but permissions don't — revisiting authorization after a capability shift { #robot-permissions }
+
+**Published: 2026-12-08 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/when-robot-capabilities-change-but-permissions-dont/) `[4]` · ⏳ Pending source verification (auto-scan 2026-12-15)**
+
+Addresses the problem that when a robot's model is updated and it starts succeeding at a task it used to fail (e.g., opening a drawer), what the robot can actually do may expand even though the hardware, operators, and authorization rules haven't changed. Applying AWS Well-Architected threat-modeling guidance (revisit the threat model when the workload changes), it lays out a five-step review for robotics/security teams to check whether new capabilities still fall within an operator's authorized scope after a model update, and to record the release decision. As one example check, it describes an object allow-list, with tests for misidentification and ambiguous matches since what the model recognizes as an object can change.
+
+**Scope to verify when reading**: An official AWS governance/security pattern post, focused on a review process rather than code samples. It presents no specific customer incident or measured data — this is a general-principles and process post, not a measured report from a specific deployment. This session's gathered material did not fully confirm all five review steps or the specifics of AWS service integration (e.g., how IAM/AgentCore permissions are configured) — needs owner verification against the source. 🔗 This session hit a global egress block to aws.amazon.com (curl HTTP 000, WebFetch ENOTFOUND) and could not reach the source directly or verify the link with a 200 — WebSearch cross-checking was used instead. Link unverified (egress).
+
+**Next action**: P5 agent governance/safety · P4 field deployment permission management — [P5](pillar-5.md) · [P4](pillar-4.md).
 
 ## AWS re:Invent 2026 Physical AI Recap { #reinvent-2026-recap }
 

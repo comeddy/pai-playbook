@@ -1,5 +1,5 @@
 ---
-ko_hash: f1649f6baadbc60f949982214a940ede2ef5b725
+ko_hash: 7231a050aa47842424e0a373e8c2c7c25af0f9f0
 ---
 # 新消息
 
@@ -15,6 +15,9 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-12-11 | [边缘-云端协同迈向自主实验室 — NVIDIA DAQIRI 与 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [AWS Smart Machines —— 用多模态物理智能实现工业设备自主诊断与安全监控](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
+| 2026-12-08 | [机器人能力变了,权限却没变?—— 能力变化后的权限复核](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AI 回顾](#reinvent-2026-recap) | [re:Invent 场次](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [从 VR 遥操作到可扩展的 Physical AI 数据生成](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 上的 Physical AI](#reinvent-2026-post) | [re:Invent 场次](#reinvent-2026) |
@@ -37,6 +40,36 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## 边缘-云端协同迈向自主实验室 — NVIDIA DAQIRI 与 AWS { #daqiri-autonomous-lab }
+
+**发布日期: 2026-12-11 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/edge-to-cloud-ai-for-the-autonomous-lab-with-nvidia-daqiri-and-aws/) `[4]` · ⏳ 原文核对待定（自动扫描 2026-12-15）**
+
+介绍了一个两层循环：NVIDIA DAQIRI 在边缘实时处理光谱数据，仅将标记的异常上传至 AWS 进行重新训练，再把更新后的模型下发回边缘。边缘硬件为运行 DAQIRI 与 PyTorch 容器的 NVIDIA DGX Spark，边缘端不持有 AWS 凭证、仅通过隧道访问 AWS，较大规模或重复性训练交给 Amazon SageMaker AI 训练作业处理。原文将此称为迈向完全自主实验室的"第一步"。
+
+**阅读时需确认的范围**: 这是 AWS 与 NVIDIA 联合撰写的技术文章（以架构说明为主）。本次会话（aws.amazon.com 全局不可达）未能确认是否存在公开代码仓库 —— 需要 owner 核对原文。"迈向自主实验室的第一步"是原文自身的表述；本次会话获取的资料中没有真实实验室运行的吞吐量/准确率数据或客户生产案例，因此不编造相关数字。应将边缘-云端分离设计声称的延迟/成本优势视为设计理由，而非实测基准。🔗 本次会话遭遇全局 egress 阻断（aws.amazon.com DNS/连接不可达，curl HTTP 000），无法直接访问原文或做 200 校验 —— 改用 WebSearch 交叉核实。链接未验证（egress）。
+
+**下一步行动**: P4 边缘推理/重训练循环 — [P4](pillar-4.md)。
+
+## AWS Smart Machines —— 用多模态物理智能实现工业设备自主诊断与安全监控 { #smart-machines }
+
+**发布日期: 2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/aws-smart-machines-autonomous-diagnosis-for-industrial-fleets/) `[4]` · ⏳ 原文核对待定（自动扫描 2026-12-15）**
+
+介绍参考架构 "AWS Smart Machines"，为建筑/工业设备（演示规模为 20 台挖掘机）增加基于传感器与视觉的自主诊断和实时安全监控。AWS IoT Core 与 IoT SiteWise 采集遥测数据；一旦触发阈值，基于 Strands Agents（运行于 Amazon Bedrock AgentCore）构建的诊断代理会汇总 SiteWise 遥测、DynamoDB 维护记录以及 Bedrock Knowledge Bases 中的手册内容，给出根因判断，再由语音代理通过电话转达给现场技术人员。文章将其定位为开源参考实现（aws-samples），供其他设备制造商改造使用。
+
+**阅读时需确认的范围**: 这是 AWS 官方参考架构/演示文章。20 台挖掘机是演示规模环境,并非真实客户机队运营 —— 本次会话获取的资料中没有误报率、诊断准确率、技术人员现场验证时长等实测指标，因此不编造相关数字。已确认存在开源示例仓库（aws-samples/sample-smart-machines-physical-hybrid-ai），但其许可证与代码细节本次会话（全局 egress 阻断）未能直接核实 —— 需要 owner 核对原文。🔗 本次会话遭遇 aws.amazon.com 全局不可达（curl HTTP 000，WebFetch ENOTFOUND），无法直接访问原文或做 200 校验 —— 改用 WebSearch 交叉核实。链接未验证（egress）。
+
+**下一步行动**: P4 边缘部署·现场机队运营 · P5 智能体编排（Bedrock AgentCore） — [P4](pillar-4.md) · [P5](pillar-5.md)。
+
+## 机器人能力变了,权限却没变?—— 能力变化后的权限复核 { #robot-permissions }
+
+**发布日期: 2026-12-08 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/when-robot-capabilities-change-but-permissions-dont/) `[4]` · ⏳ 原文核对待定（自动扫描 2026-12-15）**
+
+探讨这样一个问题：当机器人模型更新后开始完成此前失败的任务（例如打开抽屉）时，即使硬件、操作员和权限规则都没有变化,机器人实际能做的事（capability）也可能已经扩大。文章套用 AWS Well-Architected 的威胁建模指南（工作负载变化时应重新审视威胁模型），为机器人/安全团队给出一套五步复核流程，用于在模型更新后检查新能力是否仍在操作员的授权范围内，并记录是否放行的决定。举例的检查项之一是物体识别白名单（考虑到模型对物体的识别结果可能改变，需要做误识别与模糊匹配的测试）。
+
+**阅读时需确认的范围**: 这是 AWS 官方治理/安全模式文章,以复核流程为主,而非代码示例。文中没有具体客户事故或实测数据 —— 这是一篇通用原则与流程说明文章，不是针对某次具体部署的实测报告。本次会话获取的资料未能完整确认五个复核步骤的全部细节以及与 AWS 服务的具体衔接方式（例如 IAM/AgentCore 权限如何配置）—— 需要 owner 核对原文。🔗 本次会话遭遇 aws.amazon.com 全局不可达（curl HTTP 000，WebFetch ENOTFOUND），无法直接访问原文或做 200 校验 —— 改用 WebSearch 交叉核实。链接未验证（egress）。
+
+**下一步行动**: P5 智能体治理·安全 · P4 现场部署权限管理 — [P5](pillar-5.md) · [P4](pillar-4.md)。
 
 ## AWS re:Invent 2026 Physical AI 回顾 { #reinvent-2026-recap }
 

@@ -12,6 +12,9 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 
 | 발행일 | 자료 | 연결 |
 |---|---|---|
+| 2026-12-11 | [엣지-클라우드 결합으로 자율 실험실 향해 — NVIDIA DAQIRI와 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [AWS Smart Machines — 멀티모달 물리 지능으로 산업 장비 자율 진단·안전 모니터링](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
+| 2026-12-08 | [로봇 능력이 바뀌어도 권한은 그대로? — 역량 변화와 권한 재검토](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AI 리캡](#reinvent-2026-recap) | [re:Invent 세션](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [VR 텔레옵으로 확장 가능한 Physical AI 데이터 생성하기](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026에서 만나는 Physical AI](#reinvent-2026-post) | [re:Invent 세션](#reinvent-2026) |
@@ -34,6 +37,36 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 | 2026-07-31 | [OpenUSD·SDMA 산업용 디지털 트윈 구현](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse와 AWS — 엣지 추론과 클라우드 지능 결합](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config의 로봇 학습 데이터 증강](#config) | [P1](pillar-1.md) |
+
+## 엣지-클라우드 결합으로 자율 실험실 향해 — NVIDIA DAQIRI와 AWS { #daqiri-autonomous-lab }
+
+**발행일: 2026-12-11 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/edge-to-cloud-ai-for-the-autonomous-lab-with-nvidia-daqiri-and-aws/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-15)**
+
+NVIDIA DAQIRI로 분광 데이터를 엣지에서 실시간 처리하고, 이상 패턴만 선별해 AWS로 올려 재학습한 뒤 모델을 다시 엣지로 내려보내는 2단 루프를 소개한다. 엣지 하드웨어는 DAQIRI·PyTorch 컨테이너를 돌리는 NVIDIA DGX Spark이고, 엣지는 AWS 자격증명을 들고 있지 않고 터널을 통해서만 AWS에 접속하며, 대용량·반복 학습은 Amazon SageMaker AI 학습 잡으로 보낸다. 완전한 자율 실험실로 가는 "첫걸음"이라고 원문 스스로 표현한다.
+
+**읽을 때 확인할 범위**: AWS·NVIDIA 공동 기술 글(아키텍처 설명 중심). 공개 저장소 여부는 이번 세션(aws.amazon.com 전역 접속 불가)에서 확인하지 못했다 — owner의 원문 대조가 필요하다. "자율 실험실로 가는 첫걸음"이라는 표현은 원문의 자체 서술이며, 실제 실험실 현장에서의 처리량·정확도 수치나 고객 프로덕션 사례는 이번 세션이 확보한 자료에 나타나지 않아 임의로 적지 않는다. 엣지-클라우드 분리 설계의 이점(지연·비용 절감) 서술과 실측 벤치마크를 구분해서 읽는다. 🔗 이번 세션은 전역 egress 차단(aws.amazon.com DNS/연결 불가, curl HTTP 000)으로 원문 1차 접속·링크 200 검증이 불가해 WebSearch 교차 확인으로 대체했다 — 링크 미검증(egress).
+
+**다음 액션**: P4 엣지 추론·재학습 루프 — [P4](pillar-4.md).
+
+## AWS Smart Machines — 멀티모달 물리 지능으로 산업 장비 자율 진단·안전 모니터링 { #smart-machines }
+
+**발행일: 2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/aws-smart-machines-autonomous-diagnosis-for-industrial-fleets/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-15)**
+
+건설·산업 장비(굴착기 20대 플릿 데모)에 센서·비전 기반 자율 진단과 실시간 안전 모니터링을 더하는 참조 아키텍처 "AWS Smart Machines"를 소개한다. AWS IoT Core·IoT SiteWise로 텔레메트리를 수집하고, 임계값 이탈 시 Strands Agents 기반 진단 에이전트(Amazon Bedrock AgentCore에서 구동)가 SiteWise 텔레메트리·DynamoDB 정비 기록·Bedrock Knowledge Bases의 매뉴얼을 한데 모아 근본 원인을 추정한 뒤, 음성 에이전트가 현장 기술자에게 통화로 전달한다. 오픈소스 레퍼런스 구현(aws-samples)으로 다른 장비 제조사도 변형해 쓸 수 있다고 소개한다.
+
+**읽을 때 확인할 범위**: AWS 공식 레퍼런스 아키텍처·데모 소개 글. 굴착기 20대는 데모 환경 규모이며 실제 고객 플릿 운영 사례가 아니다 — 오탐지율·진단 정확도·기술자 현장 검증 시간 같은 실측 지표는 이번 세션이 확보한 자료에 제시되지 않아 임의로 적지 않는다. 오픈소스 샘플 저장소(aws-samples/sample-smart-machines-physical-hybrid-ai) 존재는 확인했으나 라이선스·코드 상세는 이번 세션(전역 egress 차단)에서 직접 확인하지 못했다 — owner 원문 대조가 필요하다. 🔗 이번 세션은 aws.amazon.com 전역 접속 불가(curl HTTP 000, WebFetch ENOTFOUND)로 원문 1차 접속·링크 200 검증이 불가해 WebSearch 교차 확인으로 대체했다 — 링크 미검증(egress).
+
+**다음 액션**: P4 엣지 배포·현장 플릿 운영 · P5 에이전트 오케스트레이션(Bedrock AgentCore) — [P4](pillar-4.md) · [P5](pillar-5.md).
+
+## 로봇 능력이 바뀌어도 권한은 그대로? — 역량 변화와 권한 재검토 { #robot-permissions }
+
+**발행일: 2026-12-08 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/when-robot-capabilities-change-but-permissions-dont/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-15)**
+
+로봇의 모델이 업데이트돼 이전에 실패하던 과업(예: 서랍 열기)을 해내게 되면, 하드웨어·운영자·권한 규칙은 그대로인데도 로봇이 실제로 할 수 있는 일(capability)은 넓어질 수 있다는 문제를 다룬다. AWS Well-Architected의 위협 모델링 지침(워크로드 변화 시 위협 모델 재검토)을 적용해, 로보틱스·보안 팀이 모델 갱신 후 "새 역량이 운영자의 승인 범위 안에 있는가"를 점검하고 배포 여부를 기록하는 5단계 점검 절차를 제시한다. 점검 항목 예시로 물체 식별 허용 목록(물체 인식 결과가 바뀔 수 있음을 고려한 오인식·모호 매칭 테스트)을 든다.
+
+**읽을 때 확인할 범위**: AWS 공식 거버넌스·보안 패턴 글(코드 예제보다 점검 절차 중심). 특정 고객 사고 사례나 실측 데이터는 제시되지 않는다 — 일반 원칙과 점검 절차를 다루는 글이지 특정 배포의 실측 보고서가 아니다. 5단계 점검의 세부 항목 전부와 AWS 서비스 연계(예: IAM·AgentCore 권한 구성 방식)는 이번 세션이 확보한 자료에서 전체 확인되지 않아 owner의 원문 대조가 필요하다. 🔗 이번 세션은 aws.amazon.com 전역 접속 불가(curl HTTP 000, WebFetch ENOTFOUND)로 원문 1차 접속·링크 200 검증이 불가해 WebSearch 교차 확인으로 대체했다 — 링크 미검증(egress).
+
+**다음 액션**: P5 에이전트 거버넌스·안전 · P4 현장 배포 권한 관리 — [P5](pillar-5.md) · [P4](pillar-4.md).
 
 ## AWS re:Invent 2026 Physical AI 리캡 { #reinvent-2026-recap }
 

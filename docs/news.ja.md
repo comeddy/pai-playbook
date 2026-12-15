@@ -1,5 +1,5 @@
 ---
-ko_hash: f1649f6baadbc60f949982214a940ede2ef5b725
+ko_hash: 7231a050aa47842424e0a373e8c2c7c25af0f9f0
 ---
 # 新着情報
 
@@ -15,6 +15,9 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-12-11 | [エッジ-クラウド連携で自律ラボへ — NVIDIA DAQIRI と AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [AWS Smart Machines — マルチモーダル物理知能による産業機器の自律診断・安全監視](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
+| 2026-12-08 | [ロボットの能力は変わっても権限はそのまま? — 能力変化後の権限見直し](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AIまとめ](#reinvent-2026-recap) | [re:Invent セッション](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [VRテレオペレーションからスケーラブルなPhysical AIデータ生成へ](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 で出会う Physical AI](#reinvent-2026-post) | [re:Invent セッション](#reinvent-2026) |
@@ -37,6 +40,36 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## エッジ-クラウド連携で自律ラボへ — NVIDIA DAQIRI と AWS { #daqiri-autonomous-lab }
+
+**公開日: 2026-12-11 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/edge-to-cloud-ai-for-the-autonomous-lab-with-nvidia-daqiri-and-aws/) `[4]` · ⏳ 原文対照待ち（自動スキャン 2026-12-15）**
+
+NVIDIA DAQIRIがエッジでスペクトルデータをリアルタイム処理し、異常として検出された分だけをAWSに送って再学習し、更新済みモデルをエッジに戻す2階層ループを紹介する。エッジ側のハードウェアはDAQIRIとPyTorchコンテナを動かすNVIDIA DGX Sparkで、エッジはAWS認証情報を持たずトンネル経由でのみAWSに接続し、大規模または反復的な学習はAmazon SageMaker AIのトレーニングジョブに任せる。原文自身、これを完全な自律ラボへの「最初の一歩」と位置づけている。
+
+**読む際に確認すべき範囲**: AWSとNVIDIAによる共同技術記事(アーキテクチャ解説が中心)。公開リポジトリの有無は今回のセッション(aws.amazon.com に全面接続不可)では確認できなかった — ownerによる原文対照が必要。「自律ラボへの最初の一歩」という表現は原文自身の説明であり、実際のラボ運用でのスループット・精度の数値や顧客のプロダクション事例は今回のセッションが確保した資料に現れないため、独自に数値を作らない。エッジ-クラウド分離設計の遅延・コスト面の利点は設計上の説明であり、実測ベンチマークと区別して読む。🔗 今回のセッションは全面的なegress遮断(aws.amazon.com のDNS/接続不可、curl HTTP 000)により原文への直接アクセス・リンクの200検証ができず、WebSearchによる照合で代替した — リンク未検証(egress)。
+
+**次のアクション**: P4 エッジ推論・再学習ループ — [P4](pillar-4.md)。
+
+## AWS Smart Machines — マルチモーダル物理知能による産業機器の自律診断・安全監視 { #smart-machines }
+
+**公開日: 2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/aws-smart-machines-autonomous-diagnosis-for-industrial-fleets/) `[4]` · ⏳ 原文対照待ち（自動スキャン 2026-12-15）**
+
+建設・産業機器(デモ規模は掘削機20台)にセンサー・ビジョンベースの自律診断とリアルタイム安全監視を加える参照アーキテクチャ「AWS Smart Machines」を紹介する。AWS IoT CoreとIoT SiteWiseがテレメトリを収集し、しきい値を超えるとStrands Agentsベース(Amazon Bedrock AgentCore上で動作)の診断エージェントがSiteWiseのテレメトリ・DynamoDBの保守記録・Bedrock Knowledge Basesのマニュアルをまとめて根本原因を推定し、音声エージェントが現場の技術者に電話で伝える。他の機器メーカーも改変して使えるオープンソースのリファレンス実装(aws-samples)として紹介されている。
+
+**読む際に確認すべき範囲**: AWS公式のリファレンスアーキテクチャ・デモ紹介記事。掘削機20台はデモ規模の環境であり、実際の顧客フリート運用ではない — 誤検知率・診断精度・技術者による現場検証時間といった実測指標は今回のセッションが確保した資料に示されていないため、独自に数値を作らない。オープンソースのサンプルリポジトリ(aws-samples/sample-smart-machines-physical-hybrid-ai)の存在は確認したが、ライセンスやコードの詳細は今回のセッション(全面的なegress遮断)では直接確認できなかった — ownerによる原文対照が必要。🔗 今回のセッションはaws.amazon.comに全面接続不可(curl HTTP 000、WebFetch ENOTFOUND)で原文への直接アクセス・リンクの200検証ができず、WebSearchによる照合で代替した — リンク未検証(egress)。
+
+**次のアクション**: P4 エッジ展開・現場フリート運用 · P5 エージェントオーケストレーション(Bedrock AgentCore) — [P4](pillar-4.md) · [P5](pillar-5.md)。
+
+## ロボットの能力は変わっても権限はそのまま? — 能力変化後の権限見直し { #robot-permissions }
+
+**公開日: 2026-12-08 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/when-robot-capabilities-change-but-permissions-dont/) `[4]` · ⏳ 原文対照待ち（自動スキャン 2026-12-15）**
+
+ロボットのモデルが更新され、以前は失敗していたタスク(例: 引き出しを開ける)をこなせるようになると、ハードウェア・オペレーター・権限ルールは変わらないのに、ロボットが実際にできること(capability)は広がりうるという問題を扱う。AWS Well-Architectedの脅威モデリング指針(ワークロードが変化したら脅威モデルを見直す)を適用し、ロボティクス・セキュリティチーム向けに、モデル更新後の新しい能力がオペレーターの承認範囲内に収まっているかを点検し、リリース可否の判断を記録する5段階のレビュー手順を示す。点検項目の例として物体識別の許可リスト(モデルが物体として認識する結果が変わりうることを踏まえた誤認識・あいまい一致のテスト)を挙げる。
+
+**読む際に確認すべき範囲**: AWS公式のガバナンス・セキュリティパターン記事で、コード例よりレビュー手順が中心。特定顧客の事故事例や実測データは示されない — 一般原則とレビュー手順を扱う記事であり、特定の配置の実測レポートではない。5段階レビューの全項目の詳細やAWSサービスとの連携(IAM・AgentCoreの権限設定方法など)は今回のセッションが確保した資料では全体を確認できなかった — ownerによる原文対照が必要。🔗 今回のセッションはaws.amazon.comに全面接続不可(curl HTTP 000、WebFetch ENOTFOUND)で原文への直接アクセス・リンクの200検証ができず、WebSearchによる照合で代替した — リンク未検証(egress)。
+
+**次のアクション**: P5 エージェントガバナンス・安全性 · P4 現場展開の権限管理 — [P5](pillar-5.md) · [P4](pillar-4.md)。
 
 ## AWS re:Invent 2026 Physical AI まとめ { #reinvent-2026-recap }
 
