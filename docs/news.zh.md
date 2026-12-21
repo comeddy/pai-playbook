@@ -1,5 +1,5 @@
 ---
-ko_hash: 7231a050aa47842424e0a373e8c2c7c25af0f9f0
+ko_hash: 2b80141c4d96c463d99c0986e6eda3642b6f3c29
 ---
 # 新消息
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-12-16 | [从云端运营机器人 —— AWS 发布 ROS 2 用 IoT Bridge](#iot-bridge-ros2) | [P4](pillar-4.md) · [自主机群运营](#fleet-task-planning) |
 | 2026-12-11 | [边缘-云端协同迈向自主实验室 — NVIDIA DAQIRI 与 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines —— 用多模态物理智能实现工业设备自主诊断与安全监控](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [机器人能力变了,权限却没变?—— 能力变化后的权限复核](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -40,6 +41,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## 从云端运营机器人 —— AWS 发布 ROS 2 用 IoT Bridge { #iot-bridge-ros2 }
+
+**发布日期：2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/operate-your-robots-from-the-cloud-with-iot-bridge-for-ros-2-on-aws/) `[4]` · ⏳ 待原文核对（自动扫描 2026-12-21）**
+
+介绍将 ROS 2[^ros] 机器人与 Physical AI 设备连接到 AWS IoT 的新开源 ROS 2 包 "IoT Bridge for ROS 2 on AWS"。它由若干桥接节点组成，把话题映射到 AWS IoT Core（MQTT）、参数映射到设备影子、服务映射到命令、动作映射到 AWS IoT Jobs；默认拒绝所有云端访问，需要通过允许列表自行配置暴露范围。既可作为 AWS IoT Greengrass 组件运行，也可在没有 Greengrass 运行时的情况下作为独立传输层运行，原文建议摄像头图像、点云等大流量数据改用单独的 ROS bag 上传器。
+
+**阅读时请确认的范围**：AWS 官方技术发布文章（以包·架构介绍为主）。"开源"这一描述是原文自身的表述；本次会话因 aws.amazon.com、github.com 整体不可达（受本会话网络策略限制）而未能直接访问原文或代码仓库，无法确认仓库的确切路径或许可证 —— 是否真为公开仓库、具体路径与许可证为何，需要负责人核对原文。本次会话获得的资料中没有给出实测延迟·吞吐量基准或客户生产部署案例，因此不臆造 —— 这是参考包介绍，不是实测性能报告。🔗 本次会话因全局 egress 被阻断（无法连接 aws.amazon.com·github.com）而无法直接核对原文及链接 200 状态，改以 WebSearch 交叉确认 —— 链接未验证（egress）。
+
+**下一步**：P4 边缘机器人连接·机群运营 · 与现有"Physical AI 自主机群运营"模式相连 — [P4](pillar-4.md) · [自主机群运营](#fleet-task-planning)。
 
 ## 边缘-云端协同迈向自主实验室 — NVIDIA DAQIRI 与 AWS { #daqiri-autonomous-lab }
 
@@ -387,6 +398,7 @@ Edge Impulse（Qualcomm 旗下公司）与 AWS 联合撰写的文章，以仓库
 
 <!-- 용어 각주 -->
 
+[^ros]: **ROS 2（Robot Operating System 2）** — 机器人软件事实上的标准开源中间件。传感器·控制节点通过话题（topic）通信的分布式架构，是工业·研究机器人技术栈的公共基础。
 [^vla]: **VLA（Vision-Language-Action）** — 将视觉观测和语言指令转换为机器人动作的模型。
 [^openloop]: **Open-loop 评估** — 对记录的观测动作计算预测误差，不同于策略与环境交互的任务成功评估。
 [^3dgs]: **3D Gaussian Splatting（3DGS）** — 用大量 3D 高斯（椭球形点）拟合多张照片或视频，实时渲染写实场景的 3D 重建技术。用于 real-to-sim，即把真实现场搬进仿真作为背景。

@@ -1,5 +1,5 @@
 ---
-ko_hash: 7231a050aa47842424e0a373e8c2c7c25af0f9f0
+ko_hash: 2b80141c4d96c463d99c0986e6eda3642b6f3c29
 ---
 # News
 
@@ -15,6 +15,7 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-12-16 | [Operating robots from the cloud — AWS IoT Bridge for ROS 2 released](#iot-bridge-ros2) | [P4](pillar-4.md) · [Fleet operations](#fleet-task-planning) |
 | 2026-12-11 | [Edge-to-cloud AI for the autonomous lab with NVIDIA DAQIRI and AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines — multimodal physical intelligence for autonomous diagnosis and safety monitoring](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [When robot capabilities change but permissions don't — revisiting authorization after a capability shift](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -40,6 +41,16 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## Operating robots from the cloud — AWS IoT Bridge for ROS 2 released { #iot-bridge-ros2 }
+
+**Published: 2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/operate-your-robots-from-the-cloud-with-iot-bridge-for-ros-2-on-aws/) `[4]` · ⏳ awaiting source check (auto-scan 2026-12-21)**
+
+Introduces "IoT Bridge for ROS 2 on AWS," a new open-source ROS 2[^ros] package that connects ROS 2 robots and physical AI devices to AWS IoT. It is built from bridge nodes that map topics to AWS IoT Core (MQTT), parameters to device shadows, services to commands, and actions to AWS IoT Jobs; access from the cloud is denied by default, and you configure what is exposed through allowlists. It can run as an AWS IoT Greengrass component or as a standalone transport without a Greengrass runtime, and the post recommends a separate ROS bag uploader for high-bandwidth data such as camera images or point clouds.
+
+**Read with this in mind**: an official AWS technical announcement (package/architecture focused). The "open source" description is the post's own wording; this session could not reach aws.amazon.com or github.com at all (blocked by this session's network policy) to confirm the repository's exact path or license directly — whether it is truly a public repo, and under what license, needs owner source-checking. No measured latency/throughput benchmarks or customer production deployments appear in what this session could gather, so none are stated — it is a reference-package introduction, not a performance report. 🔗 This session could not reach aws.amazon.com or github.com (global egress blocked) to verify the source or check link status 200, so WebSearch cross-checking was used instead — link unverified (egress).
+
+**Next action**: P4 edge robot connectivity and fleet operations · connects to the existing "Physical AI autonomous fleet operations" pattern — [P4](pillar-4.md) · [Fleet operations](#fleet-task-planning).
 
 ## Edge-to-cloud AI for the autonomous lab with NVIDIA DAQIRI and AWS { #daqiri-autonomous-lab }
 
@@ -387,6 +398,7 @@ Follow the official [Physical AI blog](https://aws.amazon.com/blogs/physical-ai/
 
 <!-- 용어 각주 -->
 
+[^ros]: **ROS 2 (Robot Operating System 2)** — The de facto standard open-source middleware for robot software. A distributed architecture where sensor/control nodes communicate over topics; the common foundation of industrial and research robot stacks.
 [^vla]: **VLA (Vision-Language-Action)** — A model that turns visual observations and language instructions into robot actions.
 [^openloop]: **Open-loop evaluation** — Prediction-error evaluation on recorded observations/actions, distinct from task-success evaluation with the policy interacting with an environment.
 [^3dgs]: **3D Gaussian Splatting (3DGS)** — A 3D reconstruction technique that fits many 3D Gaussians (ellipsoidal points) to a set of photos or video and renders photorealistic scenes in real time. Used for real-to-sim: bringing a real site into simulation as the background.

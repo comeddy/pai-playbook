@@ -1,5 +1,5 @@
 ---
-ko_hash: 7231a050aa47842424e0a373e8c2c7c25af0f9f0
+ko_hash: 2b80141c4d96c463d99c0986e6eda3642b6f3c29
 ---
 # 新着情報
 
@@ -15,6 +15,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-12-16 | [クラウドからロボットを運用する — ROS 2 用 AWS IoT Bridge 公開](#iot-bridge-ros2) | [P4](pillar-4.md) · [自律フリート運用](#fleet-task-planning) |
 | 2026-12-11 | [エッジ-クラウド連携で自律ラボへ — NVIDIA DAQIRI と AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines — マルチモーダル物理知能による産業機器の自律診断・安全監視](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [ロボットの能力は変わっても権限はそのまま? — 能力変化後の権限見直し](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -40,6 +41,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## クラウドからロボットを運用する — ROS 2 用 AWS IoT Bridge 公開 { #iot-bridge-ros2 }
+
+**公開日: 2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/operate-your-robots-from-the-cloud-with-iot-bridge-for-ros-2-on-aws/) `[4]` · ⏳ 原文照合待ち（自動スキャン 2026-12-21）**
+
+ROS 2[^ros] ロボットと Physical AI デバイスを AWS IoT に接続する新しいオープンソース ROS 2 パッケージ「IoT Bridge for ROS 2 on AWS」を紹介する。トピックを AWS IoT Core（MQTT）に、パラメータをデバイスシャドウに、サービスをコマンドに、アクションを AWS IoT Jobs にマッピングするブリッジノード群で構成され、デフォルトではクラウドからのアクセスをすべて拒否し、許可リストで公開範囲を自分で設定する。AWS IoT Greengrass のコンポーネントとしても、Greengrass ランタイムなしの単独トランスポートとしても実行でき、カメラ映像・点群のような大容量データは別途 ROS bag アップローダーを使うよう案内している。
+
+**読む際に確認する範囲**: AWS 公式の技術発表記事(パッケージ・アーキテクチャ紹介が中心)。「オープンソース」という説明は原文自体の表現であり、今回のセッションは aws.amazon.com・github.com に全面接続できず(このセッションのネットワークポリシー上の制限)、原文・リポジトリに直接アクセスしてリポジトリの正確なパス・ライセンスを確認できなかった — 本当に公開リポジトリか、正確なパス・ライセンスが何かは owner による原文照合が必要。実測レイテンシ・スループットのベンチマークや顧客の本番導入事例は今回のセッションが確保した資料には示されていないため、恣意的に記載しない — 参照パッケージの紹介であり実測性能レポートではない。🔗 今回のセッションは全面的な egress 遮断(aws.amazon.com・github.com への DNS/接続不可)により原文への一次アクセス・リンク 200 検証ができず、WebSearch による交差確認で代替した — リンク未検証(egress)。
+
+**次のアクション**: P4 エッジロボット接続・フリート運用 · 既存の「Physical AI 自律フリート運用」パターンと接続 — [P4](pillar-4.md) · [自律フリート運用](#fleet-task-planning)。
 
 ## エッジ-クラウド連携で自律ラボへ — NVIDIA DAQIRI と AWS { #daqiri-autonomous-lab }
 
@@ -387,6 +398,7 @@ Edge Impulse（Qualcomm傘下）とAWSの共同記事で、倉庫設備の位置
 
 <!-- 용어 각주 -->
 
+[^ros]: **ROS 2（Robot Operating System 2）** — ロボットソフトウェアの事実上の標準オープンソースミドルウェアです。センサー・制御ノードがトピック(topic)で通信する分散構造で、産業・研究ロボットスタックの共通基盤です。
 [^vla]: **VLA（Vision-Language-Action）** — 映像観測と言語指示からロボット動作を出力するモデルです。
 [^openloop]: **Open-loop評価** — 記録済み観測・動作で予測誤差を測ります。環境と相互作用するポリシーの成功評価とは異なります。
 [^3dgs]: **3D Gaussian Splatting（3DGS）** — 複数の写真・映像に多数の 3D ガウシアン（楕円体の点）を当てはめ、実写シーンをリアルタイムにレンダリングする 3D 再構成手法です。実際の現場をシミュレーションの背景に移す real-to-sim に使われます。

@@ -12,6 +12,7 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 
 | 발행일 | 자료 | 연결 |
 |---|---|---|
+| 2026-12-16 | [클라우드에서 로봇 운영하기 — ROS 2용 AWS IoT Bridge 공개](#iot-bridge-ros2) | [P4](pillar-4.md) · [자율 플릿 운영](#fleet-task-planning) |
 | 2026-12-11 | [엣지-클라우드 결합으로 자율 실험실 향해 — NVIDIA DAQIRI와 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines — 멀티모달 물리 지능으로 산업 장비 자율 진단·안전 모니터링](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [로봇 능력이 바뀌어도 권한은 그대로? — 역량 변화와 권한 재검토](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
@@ -37,6 +38,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 | 2026-07-31 | [OpenUSD·SDMA 산업용 디지털 트윈 구현](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse와 AWS — 엣지 추론과 클라우드 지능 결합](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config의 로봇 학습 데이터 증강](#config) | [P1](pillar-1.md) |
+
+## 클라우드에서 로봇 운영하기 — ROS 2용 AWS IoT Bridge 공개 { #iot-bridge-ros2 }
+
+**발행일: 2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/operate-your-robots-from-the-cloud-with-iot-bridge-for-ros-2-on-aws/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-21)**
+
+ROS 2[^ros] 로봇과 Physical AI 디바이스를 AWS IoT에 연결하는 새 오픈소스 ROS 2 패키지 "IoT Bridge for ROS 2 on AWS"를 소개한다. 토픽은 AWS IoT Core(MQTT), 파라미터는 디바이스 섀도우, 서비스는 명령, 액션은 AWS IoT Jobs로 매핑하는 브리지 노드들로 구성되며, 기본값은 클라우드 접근을 전부 차단하고 허용 목록으로 노출 범위를 직접 구성한다. AWS IoT Greengrass 컴포넌트로도, Greengrass 런타임 없이 단독 전송 계층으로도 실행할 수 있고, 카메라 영상·포인트클라우드 같은 대용량 데이터는 별도 ROS bag 업로더를 쓰라고 안내한다.
+
+**읽을 때 확인할 범위**: AWS 공식 기술 발표 글(패키지·아키텍처 소개 중심). "오픈소스"라는 설명은 원문 자체 표현이며, 이번 세션은 aws.amazon.com·github.com 전역 접속 불가(이 세션 네트워크 정책상 차단)로 원문·저장소에 직접 접속해 저장소 경로·라이선스를 확인하지 못했다 — 공개 저장소인지, 정확한 경로·라이선스가 무엇인지는 owner의 원문 대조가 필요하다. 실측 지연·처리량 벤치마크나 고객 프로덕션 배포 사례는 이번 세션이 확보한 자료에 제시되지 않아 임의로 적지 않는다 — 참조 패키지 소개이지 실측 성능 보고서가 아니다. 🔗 이번 세션은 전역 egress 차단(aws.amazon.com·github.com DNS/연결 불가)으로 원문 1차 접속·링크 200 검증이 불가해 WebSearch 교차 확인으로 대체했다 — 링크 미검증(egress).
+
+**다음 액션**: P4 엣지 로봇 연결·플릿 운영 · 기존 "Physical AI 자율 플릿 운영" 패턴과 연결 — [P4](pillar-4.md) · [자율 플릿 운영](#fleet-task-planning).
 
 ## 엣지-클라우드 결합으로 자율 실험실 향해 — NVIDIA DAQIRI와 AWS { #daqiri-autonomous-lab }
 
@@ -384,6 +395,7 @@ Qualcomm 자회사 Edge Impulse와 AWS가 함께 쓴 글로, 창고 설비 위�
 
 <!-- 용어 각주 -->
 
+[^ros]: **ROS 2 (Robot Operating System 2)** — 로봇 소프트웨어의 사실상 표준 오픈소스 미들웨어. 센서·제어 노드들이 토픽(topic)으로 통신하는 분산 구조로, 산업·연구 로봇 스택의 공용 기반이다.
 [^vla]: **VLA (Vision-Language-Action)** — 영상과 언어 지시를 입력받아 로봇 동작을 출력하는 모델.
 [^openloop]: **Open-loop 평가** — 기록된 관측·행동을 이용한 예측 오차 평가. 정책을 실제로 실행하며 다음 관측을 받는 closed-loop 태스크 성공 평가와 다르다.
 [^3dgs]: **3D Gaussian Splatting (3DGS)** — 여러 장의 사진·영상에서 수많은 3D 가우시안(타원형 점)을 맞춰 실사 장면을 실시간 렌더링하는 3D 재구성 기법. 실제 현장을 시뮬레이션 배경으로 옮기는 real-to-sim에 쓰인다.
