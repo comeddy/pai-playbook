@@ -1,5 +1,5 @@
 ---
-ko_hash: 2b80141c4d96c463d99c0986e6eda3642b6f3c29
+ko_hash: 3bbe7a72aa8a299f562ddefa86cdbf738313ed9b
 ---
 # 新着情報
 
@@ -17,12 +17,14 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 |---|---|---|
 | 2026-12-16 | [クラウドからロボットを運用する — ROS 2 用 AWS IoT Bridge 公開](#iot-bridge-ros2) | [P4](pillar-4.md) · [自律フリート運用](#fleet-task-planning) |
 | 2026-12-11 | [エッジ-クラウド連携で自律ラボへ — NVIDIA DAQIRI と AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [3D LiDAR と AWS で人流を計測する](#lidar-foot-traffic) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines — マルチモーダル物理知能による産業機器の自律診断・安全監視](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [ロボットの能力は変わっても権限はそのまま? — 能力変化後の権限見直し](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AIまとめ](#reinvent-2026-recap) | [re:Invent セッション](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [VRテレオペレーションからスケーラブルなPhysical AIデータ生成へ](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 で出会う Physical AI](#reinvent-2026-post) | [re:Invent セッション](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot で Amazon SageMaker AI 上の VLA モデルを学習する](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
+| 2026-11-18 | [AWS で大規模な 3D LiDAR 点群の物体検出](#lidar-object-detection) | [P3](pillar-3.md) · [P1](pillar-1.md) |
 | 2026-11-18 | [Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe —— 欧州 Physical AI 創業者 500 人調査](#built-in-europe) | [経営層ブリーフィング](exec.md) |
 | 2026-11-12 | [RobCo のビジョンパイプライン —— Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -61,6 +63,16 @@ NVIDIA DAQIRIがエッジでスペクトルデータをリアルタイム処理�
 **読む際に確認すべき範囲**: AWSとNVIDIAによる共同技術記事(アーキテクチャ解説が中心)。公開リポジトリの有無は今回のセッション(aws.amazon.com に全面接続不可)では確認できなかった — ownerによる原文対照が必要。「自律ラボへの最初の一歩」という表現は原文自身の説明であり、実際のラボ運用でのスループット・精度の数値や顧客のプロダクション事例は今回のセッションが確保した資料に現れないため、独自に数値を作らない。エッジ-クラウド分離設計の遅延・コスト面の利点は設計上の説明であり、実測ベンチマークと区別して読む。🔗 今回のセッションは全面的なegress遮断(aws.amazon.com のDNS/接続不可、curl HTTP 000)により原文への直接アクセス・リンクの200検証ができず、WebSearchによる照合で代替した — リンク未検証(egress)。
 
 **次のアクション**: P4 エッジ推論・再学習ループ — [P4](pillar-4.md)。
+
+## 3D LiDAR と AWS で人流を計測する { #lidar-foot-traffic }
+
+**公開日: 2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/measuring-foot-traffic-with-3d-lidar-and-aws/) `[4]` · ⏳ 原文照合待ち（自動スキャン 2026-12-22）**
+
+3D LiDAR を Raspberry Pi や NVIDIA Jetson などのエッジデバイスに接続して点群を現場で処理し、匿名化した 2D 位置の追跡情報だけを AWS IoT Core → Amazon Data Firehose → Amazon S3 に送って、動線・占有・滞在時間を分析する方法を扱います。
+
+**読む際に確認する範囲**: AWS 公式の技術記事です。原文の事例は店舗ではなく、カンファレンスのブースで作ったプロトタイプです。ルールと閾値に基づくため遮蔽や混雑に弱い可能性があり、領域を出て戻った人は新しい訪問として数えられます。公開コードリポジトリは確認できませんでした。今回は検索結果のみで確認しました。🔗 リンク未検証（egress）。
+
+**次のアクション**: P4 のエッジ認識 → クラウド集計パターンの参考です — [P4](pillar-4.md)。
 
 ## AWS Smart Machines — マルチモーダル物理知能による産業機器の自律診断・安全監視 { #smart-machines }
 
@@ -121,6 +133,16 @@ Hugging Face LeRobot フレームワークを使って VLA[^vla] ポリシーを
 **読む際に確認すべき範囲**: AWS公式のリファレンスガイド(アーキテクチャ・コード中心)で、公開 GitHub リポジトリであり、アカウントチーム限定の経路ではない。GR00T・π0.5 バックボーンはアクセス権限付きの Hugging Face トークンが必要で、ACT は不要と案内されている。実際の顧客本番導入事例や実機成功率の数値は示されていない —— これは学習パイプラインのガイドであり、性能ベンチマークの記事ではない。今回のセッションは全域egress遮断により原文に直接アクセスできず、発行日は検索エンジンの索引タイミングから推定した(2026-11-20前後、付随するGitHub PRは2026-11-17にマージ済み) —— 正確な発行日はownerによる原文照合が必要。
 
 **次のアクション**: P2 モデル学習・ワークショップの π0 読解パス —— [P2](pillar-2.md) · [π0](workshops.md#pi0-guide)。
+
+## AWS で大規模な 3D LiDAR 点群の物体検出 { #lidar-object-detection }
+
+**公開日: 2026-11-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/detect-objects-in-3d-lidar-point-clouds-at-scale-on-aws/) `[4]` · ⏳ 原文照合待ち（自動スキャン 2026-12-22）**
+
+E57・LAS/LAZ・PLY・KITTI 形式の大容量スキャンをアップロードすると、シーンの密度に合わせてタイルに分割し、3D 物体検出とセグメンテーションを実行するイベント駆動パイプラインを紹介します。Amazon EKS 上で KEDA により CPU・GPU ワーカーを拡張し、S3・DynamoDB・Cognito を使用します。
+
+**読む際に確認する範囲**: AWS 公式の技術記事です。公開サンプルリポジトリ（aws-samples/sample-point-cloud-object-detection-on-aws）を案内しています — 検索結果で存在のみを確認し、ライセンスは未確認です。スキャン処理用のパイプラインであり、ロボットのリアルタイム認識性能を検証した記事ではありません。今回は検索結果のみで確認しました。🔗 リンク未検証（egress）。
+
+**次のアクション**: P3 デジタルツインのスキャンベースのシーン構築・P1 の 3D データラベリングの候補です — [P3](pillar-3.md) · [P1](pillar-1.md)。
 
 ## Physical AI 自律フリート運用 —— 複数ロボットにタスクを割り当てるエージェント { #fleet-task-planning }
 

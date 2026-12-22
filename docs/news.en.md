@@ -1,5 +1,5 @@
 ---
-ko_hash: 2b80141c4d96c463d99c0986e6eda3642b6f3c29
+ko_hash: 3bbe7a72aa8a299f562ddefa86cdbf738313ed9b
 ---
 # News
 
@@ -17,12 +17,14 @@ Summaries are based on official articles, not independent reproduction of their 
 |---|---|---|
 | 2026-12-16 | [Operating robots from the cloud — AWS IoT Bridge for ROS 2 released](#iot-bridge-ros2) | [P4](pillar-4.md) · [Fleet operations](#fleet-task-planning) |
 | 2026-12-11 | [Edge-to-cloud AI for the autonomous lab with NVIDIA DAQIRI and AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [Measuring foot traffic with 3D LiDAR and AWS](#lidar-foot-traffic) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines — multimodal physical intelligence for autonomous diagnosis and safety monitoring](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [When robot capabilities change but permissions don't — revisiting authorization after a capability shift](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AI Recap](#reinvent-2026-recap) | [re:Invent sessions](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [From VR Teleoperation to Scalable Physical-AI Data Generation](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [Physical AI at AWS re:Invent 2026](#reinvent-2026-post) | [re:Invent sessions](#reinvent-2026) |
 | 2026-11-20 | [Train VLA models with Hugging Face LeRobot on Amazon SageMaker AI](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
+| 2026-11-18 | [Detect objects in 3D LiDAR point clouds at scale on AWS](#lidar-object-detection) | [P3](pillar-3.md) · [P1](pillar-1.md) |
 | 2026-11-18 | [Physical AI autonomous fleet operations — an agent that assigns tasks across robots](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe — a survey of 500 Physical AI founders](#built-in-europe) | [Executive Brief](exec.md) |
 | 2026-11-12 | [RobCo's vision pipeline — Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -61,6 +63,16 @@ Introduces a two-tier loop where NVIDIA DAQIRI processes spectroscopy data in re
 **Scope to verify when reading**: A joint AWS/NVIDIA technical post (architecture-focused). Whether there is a public repository was not confirmed this session (aws.amazon.com was globally unreachable) — needs owner verification against the source. "First step toward the autonomous lab" is the post's own framing; this session found no throughput/accuracy figures from real lab operation or customer production cases in the material it gathered, so none are invented here. Read the edge-cloud split's claimed latency/cost benefits as design rationale, not a measured benchmark. 🔗 This session hit a global egress block (aws.amazon.com DNS/connection unreachable, curl HTTP 000) and could not reach the source directly or verify the link with a 200 — WebSearch cross-checking was used instead. Link unverified (egress).
 
 **Next action**: P4 edge inference/retraining loop — [P4](pillar-4.md).
+
+## Measuring foot traffic with 3D LiDAR and AWS { #lidar-foot-traffic }
+
+**Published: 2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/measuring-foot-traffic-with-3d-lidar-and-aws/) `[4]` · ⏳ awaiting source check (auto-scan 2026-12-22)**
+
+Covers connecting a 3D LiDAR to an edge device such as a Raspberry Pi or NVIDIA Jetson, processing point clouds on site, and sending only anonymized 2D position tracks through AWS IoT Core → Amazon Data Firehose → Amazon S3 to analyze visitor flow, occupancy and dwell time.
+
+**Read with this in mind**: an official AWS technical post. The example is a prototype built at a conference booth, not a retail store. It relies on rules and thresholds, so it can be weaker under occlusion or crowding, and a person who leaves the area and returns is counted as a new visit. No public code repository was confirmed. Checked through search results only. 🔗 Link unverified (egress).
+
+**Next action**: Reference for the P4 edge perception → cloud aggregation pattern — [P4](pillar-4.md).
 
 ## AWS Smart Machines — multimodal physical intelligence for autonomous diagnosis and safety monitoring { #smart-machines }
 
@@ -121,6 +133,16 @@ Introduces a reference for post-training VLA[^vla] policies on Amazon SageMaker 
 **What to check when reading**: an official AWS reference guide (architecture and code focused) in a public GitHub repo — not an account-team-only path. It notes that the GR00T and π0.5 backbones need a Hugging Face token with access granted, while ACT does not. No live customer production deployment case or real-robot success-rate figures are given — this is a training-pipeline guide, not a benchmark post. This session could not reach the original post directly (global egress block), so the publish date is estimated from search-engine indexing timing (around 2026-11-20; the companion GitHub PR merged 2026-11-17) — the owner should confirm the exact date against the primary source.
 
 **Next step**: P2 model training · the π0 workshop reading path — [P2](pillar-2.md) · [π0](workshops.md#pi0-guide).
+
+## Detect objects in 3D LiDAR point clouds at scale on AWS { #lidar-object-detection }
+
+**Published: 2026-11-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/detect-objects-in-3d-lidar-point-clouds-at-scale-on-aws/) `[4]` · ⏳ awaiting source check (auto-scan 2026-12-22)**
+
+Introduces an event-driven pipeline that takes large E57, LAS/LAZ, PLY or KITTI scans, tiles them according to scene density, and runs 3D object detection and segmentation. It scales CPU and GPU workers with KEDA on Amazon EKS and uses S3, DynamoDB and Cognito.
+
+**Read with this in mind**: an official AWS technical post. It points to a public sample repository (aws-samples/sample-point-cloud-object-detection-on-aws) — only its existence was confirmed through search; the license was not. This is a pipeline for processing scans, not a validation of real-time robot perception. Checked through search results only. 🔗 Link unverified (egress).
+
+**Next action**: A candidate for scan-based scene construction in P3 digital twins and 3D data labeling in P1 — [P3](pillar-3.md) · [P1](pillar-1.md).
 
 ## Physical AI autonomous fleet operations — an agent that assigns tasks across robots { #fleet-task-planning }
 

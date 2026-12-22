@@ -1,5 +1,5 @@
 ---
-ko_hash: 2b80141c4d96c463d99c0986e6eda3642b6f3c29
+ko_hash: 3bbe7a72aa8a299f562ddefa86cdbf738313ed9b
 ---
 # 新消息
 
@@ -17,12 +17,14 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 |---|---|---|
 | 2026-12-16 | [从云端运营机器人 —— AWS 发布 ROS 2 用 IoT Bridge](#iot-bridge-ros2) | [P4](pillar-4.md) · [自主机群运营](#fleet-task-planning) |
 | 2026-12-11 | [边缘-云端协同迈向自主实验室 — NVIDIA DAQIRI 与 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [用 3D LiDAR 和 AWS 测量客流](#lidar-foot-traffic) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines —— 用多模态物理智能实现工业设备自主诊断与安全监控](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [机器人能力变了,权限却没变?—— 能力变化后的权限复核](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AI 回顾](#reinvent-2026-recap) | [re:Invent 场次](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [从 VR 遥操作到可扩展的 Physical AI 数据生成](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026 上的 Physical AI](#reinvent-2026-post) | [re:Invent 场次](#reinvent-2026) |
 | 2026-11-20 | [用 Hugging Face LeRobot 在 Amazon SageMaker AI 上训练 VLA 模型](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
+| 2026-11-18 | [在 AWS 上大规模检测 3D LiDAR 点云中的目标](#lidar-object-detection) | [P3](pillar-3.md) · [P1](pillar-1.md) |
 | 2026-11-18 | [Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe —— 欧洲 500 名 Physical AI 创始人调查](#built-in-europe) | [高管简报](exec.md) |
 | 2026-11-12 | [RobCo 的视觉流水线 —— Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -61,6 +63,16 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 **阅读时需确认的范围**: 这是 AWS 与 NVIDIA 联合撰写的技术文章（以架构说明为主）。本次会话（aws.amazon.com 全局不可达）未能确认是否存在公开代码仓库 —— 需要 owner 核对原文。"迈向自主实验室的第一步"是原文自身的表述；本次会话获取的资料中没有真实实验室运行的吞吐量/准确率数据或客户生产案例，因此不编造相关数字。应将边缘-云端分离设计声称的延迟/成本优势视为设计理由，而非实测基准。🔗 本次会话遭遇全局 egress 阻断（aws.amazon.com DNS/连接不可达，curl HTTP 000），无法直接访问原文或做 200 校验 —— 改用 WebSearch 交叉核实。链接未验证（egress）。
 
 **下一步行动**: P4 边缘推理/重训练循环 — [P4](pillar-4.md)。
+
+## 用 3D LiDAR 和 AWS 测量客流 { #lidar-foot-traffic }
+
+**发布日期：2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/measuring-foot-traffic-with-3d-lidar-and-aws/) `[4]` · ⏳ 待原文核对（自动扫描 2026-12-22）**
+
+讲解将 3D LiDAR 连接到 Raspberry Pi 或 NVIDIA Jetson 等边缘设备，在现场处理点云，仅把匿名化的 2D 位置轨迹经 AWS IoT Core → Amazon Data Firehose → Amazon S3 发送，用于分析动线、占用与停留时间。
+
+**阅读时请确认的范围**：AWS 官方技术文章。原文案例是在会议展位制作的原型，而非门店。基于规则与阈值，在遮挡·密集场景下可能较弱，离开区域后返回的人会被计为新访问。未确认到公开代码仓库。本次仅通过搜索结果确认。🔗 链接未验证（egress）。
+
+**下一步**：P4 边缘感知 → 云端汇总模式参考 — [P4](pillar-4.md)。
 
 ## AWS Smart Machines —— 用多模态物理智能实现工业设备自主诊断与安全监控 { #smart-machines }
 
@@ -121,6 +133,16 @@ AWS Physical AI、机器人与自主系统专家组织（WWSO）发布的活动�
 **阅读时请确认的范围**：这是一篇官方 AWS 参考指南（以架构·代码为主），公开 GitHub 仓库，并非仅限客户团队的内部路径。文中说明 GR00T·π0.5 骨干需要获得授权的 Hugging Face 令牌，ACT 则不需要。文中未给出真实客户生产部署案例或实机成功率数据——这是一篇训练流水线指南，不是性能基准测试文章。本次会话因全局 egress 封锁无法直接访问原文，发布日期按搜索引擎索引时点推测（约 2026-11-20 前后；配套 GitHub PR 已于 2026-11-17 合并）——确切日期需 owner 对照原文确认。
 
 **下一步行动**：P2 模型训练 · π0 工作坊阅读路径 —— [P2](pillar-2.md) · [π0](workshops.md#pi0-guide)。
+
+## 在 AWS 上大规模检测 3D LiDAR 点云中的目标 { #lidar-object-detection }
+
+**发布日期：2026-11-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/detect-objects-in-3d-lidar-point-clouds-at-scale-on-aws/) `[4]` · ⏳ 待原文核对（自动扫描 2026-12-22）**
+
+介绍一条事件驱动管道：上传 E57、LAS/LAZ、PLY、KITTI 格式的大型扫描数据后，按场景密度分块并执行 3D 目标检测与分割。在 Amazon EKS 上用 KEDA 扩缩 CPU·GPU 工作节点，并使用 S3、DynamoDB 与 Cognito。
+
+**阅读时请确认的范围**：AWS 官方技术文章。文中给出公开示例仓库（aws-samples/sample-point-cloud-object-detection-on-aws）—— 仅通过搜索确认其存在，许可证未确认。这是处理扫描数据的管道，并非对机器人实时感知性能的验证。本次仅通过搜索结果确认。🔗 链接未验证（egress）。
+
+**下一步**：P3 数字孪生中基于扫描的场景构建·P1 3D 数据标注的候选 — [P3](pillar-3.md) · [P1](pillar-1.md)。
 
 ## Physical AI 自主机群运营 —— 为多台机器人分配任务的智能体 { #fleet-task-planning }
 

@@ -14,12 +14,14 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 |---|---|---|
 | 2026-12-16 | [클라우드에서 로봇 운영하기 — ROS 2용 AWS IoT Bridge 공개](#iot-bridge-ros2) | [P4](pillar-4.md) · [자율 플릿 운영](#fleet-task-planning) |
 | 2026-12-11 | [엣지-클라우드 결합으로 자율 실험실 향해 — NVIDIA DAQIRI와 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
+| 2026-12-09 | [3D LiDAR와 AWS로 유동 인구 측정하기](#lidar-foot-traffic) | [P4](pillar-4.md) |
 | 2026-12-09 | [AWS Smart Machines — 멀티모달 물리 지능으로 산업 장비 자율 진단·안전 모니터링](#smart-machines) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-12-08 | [로봇 능력이 바뀌어도 권한은 그대로? — 역량 변화와 권한 재검토](#robot-permissions) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-12-05 | [AWS re:Invent 2026 Physical AI 리캡](#reinvent-2026-recap) | [re:Invent 세션](#reinvent-2026) · [Toolchain](#toolchain) · [Radar](radar.md) |
 | 2026-11-30 | [VR 텔레옵으로 확장 가능한 Physical AI 데이터 생성하기](#vr-teleop-data-gen) | [P1](pillar-1.md) · [CloudXR 6](#cloudxr-6) |
 | 2026-11-24 | [AWS re:Invent 2026에서 만나는 Physical AI](#reinvent-2026-post) | [re:Invent 세션](#reinvent-2026) |
 | 2026-11-20 | [Hugging Face LeRobot으로 SageMaker AI에서 VLA 모델 학습하기](#lerobot-vla-sagemaker) | [P2](pillar-2.md) · [π0](workshops.md#pi0-guide) |
+| 2026-11-18 | [대규모 3D LiDAR 포인트클라우드 객체 검출 on AWS](#lidar-object-detection) | [P3](pillar-3.md) · [P1](pillar-1.md) |
 | 2026-11-18 | [Physical AI 자율 플릿 운영 — 여러 로봇에 과업 배분하는 에이전트](#fleet-task-planning) | [P5](pillar-5.md) · [P4](pillar-4.md) |
 | 2026-11-13 | [Built in Europe — 유럽 Physical AI 창업가 500명 설문](#built-in-europe) | [경영진 브리핑](exec.md) |
 | 2026-11-12 | [RobCo의 비전 파이프라인 — Ray on SageMaker HyperPod](#ray-hyperpod-vision) | [P1](pillar-1.md) · [P2](pillar-2.md) |
@@ -58,6 +60,16 @@ NVIDIA DAQIRI로 분광 데이터를 엣지에서 실시간 처리하고, 이상
 **읽을 때 확인할 범위**: AWS·NVIDIA 공동 기술 글(아키텍처 설명 중심). 공개 저장소 여부는 이번 세션(aws.amazon.com 전역 접속 불가)에서 확인하지 못했다 — owner의 원문 대조가 필요하다. "자율 실험실로 가는 첫걸음"이라는 표현은 원문의 자체 서술이며, 실제 실험실 현장에서의 처리량·정확도 수치나 고객 프로덕션 사례는 이번 세션이 확보한 자료에 나타나지 않아 임의로 적지 않는다. 엣지-클라우드 분리 설계의 이점(지연·비용 절감) 서술과 실측 벤치마크를 구분해서 읽는다. 🔗 이번 세션은 전역 egress 차단(aws.amazon.com DNS/연결 불가, curl HTTP 000)으로 원문 1차 접속·링크 200 검증이 불가해 WebSearch 교차 확인으로 대체했다 — 링크 미검증(egress).
 
 **다음 액션**: P4 엣지 추론·재학습 루프 — [P4](pillar-4.md).
+
+## 3D LiDAR와 AWS로 유동 인구 측정하기 { #lidar-foot-traffic }
+
+**발행일: 2026-12-09 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/measuring-foot-traffic-with-3d-lidar-and-aws/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-22)**
+
+3D LiDAR를 Raspberry Pi나 NVIDIA Jetson 같은 엣지 장치에 연결해 포인트클라우드를 현장에서 처리하고, 익명화한 2D 위치 추적 정보만 AWS IoT Core → Amazon Data Firehose → Amazon S3로 보내 동선·점유·체류 시간을 분석하는 방법을 다룬다.
+
+**읽을 때 확인할 범위**: AWS 공식 기술 글. 원문 사례는 매장이 아니라 컨퍼런스 부스에서 만든 프로토타입이다. 규칙·임계값 기반이라 가림·밀집 상황에서 약할 수 있고, 영역을 벗어났다 돌아온 사람은 새 방문으로 집계된다. 공개 코드 저장소는 확인하지 못했다. 이번 세션은 검색 결과로만 확인했다. 🔗 링크 미검증(egress).
+
+**다음 액션**: P4 엣지 인지 → 클라우드 집계 패턴 참고 — [P4](pillar-4.md).
 
 ## AWS Smart Machines — 멀티모달 물리 지능으로 산업 장비 자율 진단·안전 모니터링 { #smart-machines }
 
@@ -118,6 +130,16 @@ Hugging Face LeRobot 프레임워크로 VLA[^vla] 정책을 Amazon SageMaker AI�
 **읽을 때 확인할 범위**: AWS 공식 레퍼런스 가이드(아키텍처·코드 중심)로, 공개 GitHub 저장소다 — 계정팀 전용 경로가 아니다. GR00T·π0.5 백본은 Hugging Face 토큰과 접근 권한이 필요하고 ACT는 필요 없다고 안내한다. 실제 고객 프로덕션 배포 사례나 실기 성공률 수치는 제시되지 않는다 — 학습 파이프라인 가이드이지 성능 벤치마크 글이 아니다. 이번 세션은 전역 egress 차단으로 원문에 직접 접속하지 못해 검색엔진 색인 시점 기준으로 발행일을 추정했다(2026-11-20 전후, 동반 GitHub PR은 2026-11-17 머지) — 정확한 발행일은 owner의 원문 대조가 필요하다.
 
 **다음 액션**: P2 모델 학습 · 워크숍의 π0 읽기 경로 — [P2](pillar-2.md) · [π0](workshops.md#pi0-guide).
+
+## 대규모 3D LiDAR 포인트클라우드 객체 검출 on AWS { #lidar-object-detection }
+
+**발행일: 2026-11-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/detect-objects-in-3d-lidar-point-clouds-at-scale-on-aws/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-22)**
+
+E57·LAS/LAZ·PLY·KITTI 형식의 대용량 스캔을 업로드하면 장면 밀도에 맞춰 타일로 나눠 3D 객체 검출·세그멘테이션을 수행하는 이벤트 기반 파이프라인을 소개한다. Amazon EKS에서 KEDA로 CPU·GPU 워커를 확장하고 S3·DynamoDB·Cognito를 사용한다.
+
+**읽을 때 확인할 범위**: AWS 공식 기술 글. 공개 샘플 저장소(aws-samples/sample-point-cloud-object-detection-on-aws)를 안내한다 — 검색 결과로 존재만 확인했고 라이선스는 확인하지 못했다. 스캔 처리용 파이프라인이며 로봇 실시간 인지 성능을 검증한 글이 아니다. 이번 세션은 검색 결과로만 확인했다. 🔗 링크 미검증(egress).
+
+**다음 액션**: P3 디지털 트윈의 스캔 기반 씬 구성 · P1 3D 데이터 라벨링 후보 — [P3](pillar-3.md) · [P1](pillar-1.md).
 
 ## Physical AI 자율 플릿 운영 — 여러 로봇에 과업 배분하는 에이전트 { #fleet-task-planning }
 
