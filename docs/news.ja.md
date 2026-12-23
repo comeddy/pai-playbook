@@ -1,5 +1,5 @@
 ---
-ko_hash: 3bbe7a72aa8a299f562ddefa86cdbf738313ed9b
+ko_hash: aebda468a077b0d1965f1e375aaf8866c74b8f88
 ---
 # 新着情報
 
@@ -15,6 +15,8 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 公開日 | 資料 | 関連 |
 |---|---|---|
+| 2026-12-18 | [Physical AI の認識に向けた視覚言語モデルのファインチューニング](#vlm-perception) | [P2](pillar-2.md) · [P1](pillar-1.md) |
+| 2026-12-16 | [OpenCV AI Competition 2026 受賞作 — Graviton でのビジョン処理](#opencv-competition-2026) | [P4](pillar-4.md) |
 | 2026-12-16 | [クラウドからロボットを運用する — ROS 2 用 AWS IoT Bridge 公開](#iot-bridge-ros2) | [P4](pillar-4.md) · [自律フリート運用](#fleet-task-planning) |
 | 2026-12-11 | [エッジ-クラウド連携で自律ラボへ — NVIDIA DAQIRI と AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [3D LiDAR と AWS で人流を計測する](#lidar-foot-traffic) | [P4](pillar-4.md) |
@@ -43,6 +45,26 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD・SDMAによる産業デジタルツイン](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge ImpulseとAWS — エッジ推論とクラウドインテリジェンスの統合](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Configのロボット学習データ拡張](#config) | [P1](pillar-1.md) |
+
+## Physical AI の認識に向けた視覚言語モデルのファインチューニング { #vlm-perception }
+
+**公開日: 2026-12-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/fine-tuning-vision-language-models-to-power-physical-ai-perception/) `[4]` · ⏳ 原文照合待ち（自動スキャン 2026-12-23）**
+
+原題は "Fine-Tuning Vision-Language Models to Power Physical AI Perception" で、題名からは Physical AI の認識段階に使う VLM[^vlm] のファインチューニングを扱う記事です。
+
+**読む際に確認すべき範囲**: このセッションでは本文を読めておらず、題名・公開日・URL のみをリポジトリの自動監視 issue（#41、フィード照合結果）で確認しました。使用モデル・AWS サービス・データ・コード公開の有無・性能数値はすべて未確認のため、顧客に伝える前に原文を読む必要があります。🔗 リンク未検証（egress）。
+
+**次のアクション**: 原文確認後、P2 ファインチューニングと P1 データ準備につなげます — [P2](pillar-2.md) · [P1](pillar-1.md)。
+
+## OpenCV AI Competition 2026 受賞作 — Graviton でのビジョン処理 { #opencv-competition-2026 }
+
+**公開日: 2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/opencv-ai-competition-2026-winners-see-real-gains-with-graviton-on-aws/) `[4]` · ⏳ 原文照合待ち（自動スキャン 2026-12-23）**
+
+AWS が後援した OpenCV AI Competition 2026 の受賞作を紹介する記事です（原題 "OpenCV AI Competition 2026 winners see real gains with Graviton on AWS"）。[OpenCV の公式受賞発表](https://opencv.org/the-winners-of-opencv-ai-competition-2026/)によると応募作は 522 件で、大賞の Thalweg は AWS Graviton と COOL（Cloud-Optimized OpenCV Library）上で動作します。
+
+**読む際に確認すべき範囲**: コンテスト結果の紹介記事であり、リファレンスアーキテクチャでもロボット実機の検証でもありません。このセッションでは AWS 記事の本文を読めていないため、題名の "real gains" を裏付ける数値と測定条件は未確認です。上記の応募数・受賞情報は OpenCV 発表ページの検索結果に基づきます。🔗 リンク未検証（egress）。
+
+**次のアクション**: エッジや Arm ベースのビジョン前処理コストを検討する際の参考にします — [P4](pillar-4.md)。
 
 ## クラウドからロボットを運用する — ROS 2 用 AWS IoT Bridge 公開 { #iot-bridge-ros2 }
 
@@ -428,3 +450,4 @@ Edge Impulse（Qualcomm傘下）とAWSの共同記事で、倉庫設備の位置
 [^wam]: **ワールド・アクションモデル（WAM, World Action Model）** — 未来シーンの予測とロボット動作の生成を一つのモデルで同時に行うモデルです。映像だけを作るワールドモデルと異なり、関節角度やグリッパー指令など実行可能な動作を出力します。
 [^dtwin]: **デジタルツイン（digital twin）** — 実際の工場・倉庫・ロボットを物理的に忠実に模した仮想レプリカです。実環境に触れずにポリシー学習・検証・シナリオ実験を可能にします。
 [^p2r]: **pose-to-render レイテンシ** — ユーザーが頭を動かしてから、それに対応するフレームがヘッドセットに表示されるまでの時間です。長くなると見える映像と身体感覚がずれて酔いを引き起こすため、XR ストリーミング品質の中核指標です。
+[^vlm]: **VLM（Vision-Language Model）** — 画像・映像とテキストを合わせて理解し、テキストで答えるモデル。ロボットではシーン認識やタスク計画に使われます。

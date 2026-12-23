@@ -1,5 +1,5 @@
 ---
-ko_hash: 3bbe7a72aa8a299f562ddefa86cdbf738313ed9b
+ko_hash: aebda468a077b0d1965f1e375aaf8866c74b8f88
 ---
 # News
 
@@ -15,6 +15,8 @@ Summaries are based on official articles, not independent reproduction of their 
 
 | Published | Resource | Connects to |
 |---|---|---|
+| 2026-12-18 | [Fine-tuning vision-language models for Physical AI perception](#vlm-perception) | [P2](pillar-2.md) · [P1](pillar-1.md) |
+| 2026-12-16 | [OpenCV AI Competition 2026 winners — vision processing on Graviton](#opencv-competition-2026) | [P4](pillar-4.md) |
 | 2026-12-16 | [Operating robots from the cloud — AWS IoT Bridge for ROS 2 released](#iot-bridge-ros2) | [P4](pillar-4.md) · [Fleet operations](#fleet-task-planning) |
 | 2026-12-11 | [Edge-to-cloud AI for the autonomous lab with NVIDIA DAQIRI and AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [Measuring foot traffic with 3D LiDAR and AWS](#lidar-foot-traffic) | [P4](pillar-4.md) |
@@ -43,6 +45,26 @@ Summaries are based on official articles, not independent reproduction of their 
 | 2026-07-31 | [Industrial digital twins with OpenUSD and SDMA](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse and AWS — combining edge inference with cloud intelligence](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config: augmenting robot training data](#config) | [P1](pillar-1.md) |
+
+## Fine-tuning vision-language models for Physical AI perception { #vlm-perception }
+
+**Published: 2026-12-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/fine-tuning-vision-language-models-to-power-physical-ai-perception/) `[4]` · ⏳ awaiting source check (auto-scan 2026-12-23)**
+
+Originally titled "Fine-Tuning Vision-Language Models to Power Physical AI Perception"; going by the title, it covers fine-tuning VLMs[^vlm] for the perception stage of Physical AI.
+
+**Scope to verify when reading**: This session did not read the body; only the title, publication date and URL were confirmed, from the repository's automated monitoring issue (#41, a feed comparison). The models, AWS services, data, code availability and performance figures are all unconfirmed, so read the original before passing anything to a customer. 🔗 Link unverified (egress).
+
+**Next action**: After checking the source, connect it to P2 fine-tuning and P1 data preparation — [P2](pillar-2.md) · [P1](pillar-1.md).
+
+## OpenCV AI Competition 2026 winners — vision processing on Graviton { #opencv-competition-2026 }
+
+**Published: 2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/opencv-ai-competition-2026-winners-see-real-gains-with-graviton-on-aws/) `[4]` · ⏳ awaiting source check (auto-scan 2026-12-23)**
+
+A post on the winners of the AWS-backed OpenCV AI Competition 2026 (originally "OpenCV AI Competition 2026 winners see real gains with Graviton on AWS"). According to the [official OpenCV winners announcement](https://opencv.org/the-winners-of-opencv-ai-competition-2026/), there were 522 submissions, and the grand-prize project Thalweg runs on AWS Graviton with COOL (Cloud-Optimized OpenCV Library).
+
+**Scope to verify when reading**: A competition results post, not a reference architecture or a real-robot validation. This session did not read the AWS post body, so the figures and measurement conditions behind the "real gains" in the title are unconfirmed. The submission count and winner information above come from search results for the OpenCV announcement page. 🔗 Link unverified (egress).
+
+**Next action**: A reference when weighing the cost of edge or Arm-based vision preprocessing — [P4](pillar-4.md).
 
 ## Operating robots from the cloud — AWS IoT Bridge for ROS 2 released { #iot-bridge-ros2 }
 
@@ -428,3 +450,4 @@ Follow the official [Physical AI blog](https://aws.amazon.com/blogs/physical-ai/
 [^wam]: **World Action Model (WAM)** — A model that predicts future scenes and generates robot actions together. Unlike a world model that only produces video, it outputs executable actions such as joint angles and gripper commands.
 [^dtwin]: **Digital twin** — A physically faithful virtual replica of a real factory, warehouse, or robot. Enables policy training, validation, and scenario experiments without touching the real environment.
 [^p2r]: **Pose-to-render latency** — The time from a user's head movement to the matching frame appearing in the headset. When it grows, what the user sees diverges from what their body senses and causes motion sickness, making it the key quality metric for XR streaming.
+[^vlm]: **VLM (Vision-Language Model)** — A model that understands images or video together with text and answers in text. In robotics it is used for scene perception and task planning.

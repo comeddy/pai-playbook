@@ -12,6 +12,8 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 
 | 발행일 | 자료 | 연결 |
 |---|---|---|
+| 2026-12-18 | [Physical AI 인지를 위한 비전-언어 모델 파인튜닝](#vlm-perception) | [P2](pillar-2.md) · [P1](pillar-1.md) |
+| 2026-12-16 | [OpenCV AI Competition 2026 수상작 — Graviton에서의 비전 처리](#opencv-competition-2026) | [P4](pillar-4.md) |
 | 2026-12-16 | [클라우드에서 로봇 운영하기 — ROS 2용 AWS IoT Bridge 공개](#iot-bridge-ros2) | [P4](pillar-4.md) · [자율 플릿 운영](#fleet-task-planning) |
 | 2026-12-11 | [엣지-클라우드 결합으로 자율 실험실 향해 — NVIDIA DAQIRI와 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [3D LiDAR와 AWS로 유동 인구 측정하기](#lidar-foot-traffic) | [P4](pillar-4.md) |
@@ -40,6 +42,26 @@ _owner: Youngjin · updated: 2026-11 · volatility: 높음_
 | 2026-07-31 | [OpenUSD·SDMA 산업용 디지털 트윈 구현](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse와 AWS — 엣지 추론과 클라우드 지능 결합](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config의 로봇 학습 데이터 증강](#config) | [P1](pillar-1.md) |
+
+## Physical AI 인지를 위한 비전-언어 모델 파인튜닝 { #vlm-perception }
+
+**발행일: 2026-12-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/fine-tuning-vision-language-models-to-power-physical-ai-perception/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-23)**
+
+원제는 "Fine-Tuning Vision-Language Models to Power Physical AI Perception"으로, 제목상 Physical AI의 인지 단계에 쓸 VLM[^vlm] 파인튜닝을 다루는 글이다.
+
+**읽을 때 확인할 범위**: 이번 세션은 본문을 읽지 못했고 제목·발행일·URL만 저장소의 자동 감시 이슈(#41, 피드 대조 결과)에서 확인했다. 사용하는 모델·AWS 서비스·데이터·코드 공개 여부·성능 수치는 모두 미확인이므로 고객에게 옮기기 전에 원문을 읽어야 한다. 🔗 링크 미검증(egress).
+
+**다음 액션**: 원문 확인 후 P2 파인튜닝 · P1 데이터 준비와 연결 — [P2](pillar-2.md) · [P1](pillar-1.md).
+
+## OpenCV AI Competition 2026 수상작 — Graviton에서의 비전 처리 { #opencv-competition-2026 }
+
+**발행일: 2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/opencv-ai-competition-2026-winners-see-real-gains-with-graviton-on-aws/) `[4]` · ⏳ 원문 대조 대기 (자동 스캔 2026-12-23)**
+
+AWS가 후원한 OpenCV AI Competition 2026의 수상작을 소개하는 글이다(원제 "OpenCV AI Competition 2026 winners see real gains with Graviton on AWS"). [OpenCV 공식 수상 발표](https://opencv.org/the-winners-of-opencv-ai-competition-2026/)에 따르면 참가작은 522건이고 대상 Thalweg는 AWS Graviton과 COOL(Cloud-Optimized OpenCV Library)에서 동작한다.
+
+**읽을 때 확인할 범위**: 공모전 결과 소개 글이며 참조 아키텍처나 로봇 실기 검증이 아니다. 이번 세션은 AWS 글 본문을 읽지 못해 제목의 "real gains"를 뒷받침하는 수치와 측정 조건은 미확인이다. 위 참가작 수·수상 정보는 OpenCV 발표 페이지의 검색 결과에서 가져왔다. 🔗 링크 미검증(egress).
+
+**다음 액션**: 엣지·Arm 기반 비전 전처리 비용을 검토할 때 참고 — [P4](pillar-4.md).
 
 ## 클라우드에서 로봇 운영하기 — ROS 2용 AWS IoT Bridge 공개 { #iot-bridge-ros2 }
 
@@ -425,3 +447,4 @@ Qualcomm 자회사 Edge Impulse와 AWS가 함께 쓴 글로, 창고 설비 위�
 [^wam]: **월드-액션 모델(WAM, World Action Model)** — 미래 장면 예측과 로봇 동작 생성을 한 모델에서 함께 수행하는 모델. 영상만 만드는 월드 모델과 달리 관절 각도·그리퍼 명령 같은 실행 가능한 동작을 출력한다.
 [^dtwin]: **디지털 트윈(digital twin)** — 실제 공장·창고·로봇을 물리적으로 충실하게 본뜬 가상 복제본. 실환경을 건드리지 않고 정책 학습·검증·시나리오 실험을 할 수 있게 한다.
 [^p2r]: **pose-to-render 지연** — 사용자가 머리를 움직인 순간부터 그에 맞는 프레임이 헤드셋에 표시될 때까지의 시간. 길어지면 보이는 화면과 몸의 감각이 어긋나 멀미가 생기므로 XR 스트리밍 품질의 핵심 지표다.
+[^vlm]: **VLM (Vision-Language Model)** — 이미지·영상과 텍스트를 함께 이해해 텍스트로 답하는 모델. 로봇에서는 장면 인지·작업 계획에 쓰인다.

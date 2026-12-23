@@ -1,5 +1,5 @@
 ---
-ko_hash: 3bbe7a72aa8a299f562ddefa86cdbf738313ed9b
+ko_hash: aebda468a077b0d1965f1e375aaf8866c74b8f88
 ---
 # 新消息
 
@@ -15,6 +15,8 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 
 | 发布日期 | 资料 | 关联 |
 |---|---|---|
+| 2026-12-18 | [面向 Physical AI 感知的视觉-语言模型微调](#vlm-perception) | [P2](pillar-2.md) · [P1](pillar-1.md) |
+| 2026-12-16 | [OpenCV AI Competition 2026 获奖作品 —— Graviton 上的视觉处理](#opencv-competition-2026) | [P4](pillar-4.md) |
 | 2026-12-16 | [从云端运营机器人 —— AWS 发布 ROS 2 用 IoT Bridge](#iot-bridge-ros2) | [P4](pillar-4.md) · [自主机群运营](#fleet-task-planning) |
 | 2026-12-11 | [边缘-云端协同迈向自主实验室 — NVIDIA DAQIRI 与 AWS](#daqiri-autonomous-lab) | [P4](pillar-4.md) |
 | 2026-12-09 | [用 3D LiDAR 和 AWS 测量客流](#lidar-foot-traffic) | [P4](pillar-4.md) |
@@ -43,6 +45,26 @@ _owner: Youngjin · updated: 2026-11 · volatility: 高_
 | 2026-07-31 | [OpenUSD 与 SDMA 工业数字孪生实现](#openusd) | [P3](pillar-3.md) · [OpenUSD](workshops.md#spatial) |
 | 2026-07-17 | [Edge Impulse 与 AWS — 结合边缘推理与云端智能](#edge-impulse-aws) | [P4](pillar-4.md) · [P5](pillar-5.md) |
 | 2026-07-15 | [Config：机器人训练数据增强](#config) | [P1](pillar-1.md) |
+
+## 面向 Physical AI 感知的视觉-语言模型微调 { #vlm-perception }
+
+**发布日期：2026-12-18 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/fine-tuning-vision-language-models-to-power-physical-ai-perception/) `[4]` · ⏳ 待原文核对（自动扫描 2026-12-23）**
+
+原题为 "Fine-Tuning Vision-Language Models to Power Physical AI Perception"，从标题看，讨论用于 Physical AI 感知环节的 VLM[^vlm] 微调。
+
+**阅读时需确认的范围**：本次会话未读到正文，仅从仓库的自动监控 issue（#41，订阅源比对结果）确认了标题、发布日期和 URL。所用模型、AWS 服务、数据、代码是否公开及性能数据均未确认，向客户转述前必须阅读原文。🔗 链接未验证（egress）。
+
+**下一步行动**：核对原文后与 P2 微调、P1 数据准备关联 —— [P2](pillar-2.md) · [P1](pillar-1.md)。
+
+## OpenCV AI Competition 2026 获奖作品 —— Graviton 上的视觉处理 { #opencv-competition-2026 }
+
+**发布日期：2026-12-16 · [AWS Physical AI](https://aws.amazon.com/blogs/physical-ai/opencv-ai-competition-2026-winners-see-real-gains-with-graviton-on-aws/) `[4]` · ⏳ 待原文核对（自动扫描 2026-12-23）**
+
+介绍 AWS 赞助的 OpenCV AI Competition 2026 获奖作品（原题 "OpenCV AI Competition 2026 winners see real gains with Graviton on AWS"）。据 [OpenCV 官方获奖公告](https://opencv.org/the-winners-of-opencv-ai-competition-2026/)，参赛作品共 522 件，大奖作品 Thalweg 运行在 AWS Graviton 与 COOL（Cloud-Optimized OpenCV Library）上。
+
+**阅读时需确认的范围**：这是竞赛结果介绍文章，不是参考架构，也不是机器人实机验证。本次会话未读到 AWS 文章正文，支撑标题中 "real gains" 的数据与测量条件未确认。上述作品数与获奖信息来自 OpenCV 公告页的搜索结果。🔗 链接未验证（egress）。
+
+**下一步行动**：评估边缘或基于 Arm 的视觉预处理成本时参考 —— [P4](pillar-4.md)。
 
 ## 从云端运营机器人 —— AWS 发布 ROS 2 用 IoT Bridge { #iot-bridge-ros2 }
 
@@ -428,3 +450,4 @@ Edge Impulse（Qualcomm 旗下公司）与 AWS 联合撰写的文章，以仓库
 [^wam]: **世界-动作模型（WAM, World Action Model）** — 在一个模型中同时进行未来场景预测与机器人动作生成。与只生成视频的世界模型不同，它输出关节角度、夹爪指令等可执行动作。
 [^dtwin]: **数字孪生（digital twin）** — 对真实工厂·仓库·机器人进行物理上忠实复刻的虚拟副本。无需触碰真实环境即可进行策略训练·验证·场景实验。
 [^p2r]: **pose-to-render 延迟** — 从用户转动头部到对应画面显示在头显上的时间。延迟变长时，眼睛所见与身体感知不一致会引起晕动症，因此是 XR 流式传输质量的核心指标。
+[^vlm]: **VLM（Vision-Language Model）** — 同时理解图像·视频与文本并以文本作答的模型。在机器人中用于场景感知与任务规划。
