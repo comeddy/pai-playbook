@@ -1,5 +1,5 @@
 ---
-ko_hash: 8d72cdedfd354e502caf9590586598250e273a65
+ko_hash: ca543cd0544c9701bd3903d940f2e0b15775c790
 ---
 # Pillar 5 — エージェントオーケストレーション (Agentic Orchestration)
 
@@ -57,6 +57,9 @@ _個別項目は別途表記がない限りページメタデータ（owner/upda
 - [Self-improving Physical AI](https://github.com/aws-samples/sample-self-improving-physical-AI) — aws-samples。Bedrock エージェントが Isaac Sim と実機 SO-ARM101/XGO2/Zumi を IoT 経由で制御、エージェントメモリで sim-to-real 反復学習
 - [Agentic AI Robot — 産業安全モニタリング](https://github.com/aws-samples/sample-agentic-ai-robot) — aws-samples。AgentCore+IoT+ロボットの自律パトロール·エッジ推論デモ、AWS AI x Industry Week 2025 で展示、韓国語 README あり。⚠️ 実験·教育用と明記 — 本番環境向けではありません
 - [Smart Machines — 産業設備ハイブリッド Physical AI](https://github.com/aws-samples/sample-smart-machines-physical-hybrid-ai) — aws-samples。エージェントがフリートテレメトリの異常検知→原因診断→チケット作成・パラメータ調整まで行うフルスタックデモ（マルチエージェントチャット・自然言語シナリオビルダー・KVS 映像→Bedrock 分析・Jetson YOLOWorld+VLM エッジモニタリング）。⚠️ README 明記のデモ — 現在ショベル（シミュレーションテレメトリ）のみ完動、ロボットアームは WIP
+- [Auto-Heal — ロボットスキルのシミュレーション・ファインチューニング・試験ループ](https://github.com/aws-samples/sample-Auto-Heal-for-Smart-Machines) — aws-samples. AgentCore エージェント、IoT Core/Greengrass、Cosmos 3 でロボットスキルを改善するリファレンス実装です（Jetson Orin Nano と ROS 2 Humble の Yahboom ロボットが対象。ファインチューニングスタックは別途デプロイ）。⚠️ README 記載：デモ・教育用サンプルで本番利用不可、SLA なし、物理的な非常停止の代替にはなりません
+- [Isaac Sim でのエージェントミッション — 閉鎖空間のガス点検](https://github.com/aws-samples/sample-agentic-robot-simulation-isaac-sim) — aws-samples. Bedrock 上の Strands エージェントが Isaac Sim の四足歩行ロボットのミッションを計画・実行します。安全判断は決定的なコードが行い、特定の操作はオペレーターが確認します。⚠️ README 記載：サンプルコードで本番利用不可、安全システムではありません。シミュレーション専用です（実ロボットへの指令は拒否）
+- [Umarell — 産業セル向けマルチロボットのエージェント計画](https://github.com/aws-samples/sample-industrial-multi-robot-agents) — aws-samples. LLM エージェントが溶接やリベット打ちなどの作業をロボットに割り当て、衝突のない並列軌跡を計画します。プランナーとセルコントローラーは MCP サーバーとして公開されます。⚠️ 既定のコントローラーはシミュレーションで、認証情報はコンテナ環境に焼き込まれます（README 記載）
 
 ---
 
@@ -90,7 +93,7 @@ _個別項目は別途表記がない限りページメタデータ（owner/upda
 
 **➡️ 次のアクション**: オフライン顧客に **AWS Greengrass エージェント Guidance + サンプルコードを出発点として** 提示します（GA 製品ではないことを正直に）。オン/オフラインのハイブリッド（エッジ SLM ↔ クラウド AgentCore）を設計します。
 
-**🔗 関連アセット**: [pillar-4 エッジデプロイ](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core パターン](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) — 公式ブログ。ロボット・エッジ機器を MCP ツールのように扱う Physical AI エージェントを IoT Core(MQTT) 上に編む実戦パターン — エッジ運用(P4)と多数機器の協調(P5)をつなぐ現行の標準経路
+**🔗 関連アセット**: [pillar-4 エッジデプロイ](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core パターン](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) — 公式ブログ。ロボット・エッジ機器を MCP ツールのように扱う Physical AI エージェントを IoT Core(MQTT) 上に編む実戦パターン — エッジ運用(P4)と多数機器の協調(P5)をつなぐ現行の標準経路 · [IoT Bridge for ROS 2](https://github.com/awslabs/iot-bridge-for-ros2-on-aws) — awslabs. ROS 2 のトピック・パラメーター・サービス・アクションを IoT Core の MQTT・Shadow・Commands・Jobs に対応付け、Greengrass コンポーネントとしても実行できます。⚠️ README 記載：研究・開発・評価用で安全認証はありません。非常停止と速度制限はロボット側で独立して維持してください
 
 ---
 

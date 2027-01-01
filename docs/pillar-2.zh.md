@@ -1,5 +1,5 @@
 ---
-ko_hash: 409512ce529dc2df01d89e5ce6fd711dcca22a95
+ko_hash: ca103982f3ce9bccf152885d3c832c6e74359643
 ---
 # Pillar 2 — 模型训练 (Model Training · VLA)
 
@@ -143,6 +143,8 @@ graph TD
 - [Physical AI 101 — 入门概念地图](https://d2gup9k4vdzl3b.cloudfront.net/pai101/index.html) —— 面向初学者的单页教程：全局→研究版图→VLA 微调→模型内部→机器人基础概念→AWS 的角色，含 AWS PAI 参考架构与术语表。页内韩语/英语切换，结尾引导至本手册作为下一步
 - [Physical AI Scaffolding Kit](https://github.com/aws-samples/sample-physical-ai-scaffolding-kit) —— aws-samples。HyperPod Slurm 集群 + π0·GR00T·Isaac Lab Newton RL 训练示例，多语言 README（韩·日·英）。AWS Japan Physical AI 开发支持计划官方资产
 - [Embodied AI Platform](https://github.com/aws-samples/sample-embodied-ai-platform) —— aws-samples。GR00T VLA 遥操作·模仿学习微调 on AWS Batch + DCV 工作站 → SO-ARM100/101 实机推理。⚠️ 目前仅 GR00T 训练组件为 Available，其余为路线图
+- [机器人策略工作台 — 训练、仿真评估与对比](https://github.com/aws-samples/sample-robot-policy-workbench) — aws-samples. 三个 CDK 堆栈：SageMaker 训练（VLA 微调、Isaac Lab 强化学习）、在 Isaac Sim/MuJoCo 中按种子评估并做配对统计对比、将回合(episode)转为 LeRobot 数据集再次训练。⚠️ 据 README，实体机器人控制仅用运动学替身机器人测试过；组件检查用于发现失误，而非防御攻击
+- [LeRobot 策略微调 on SageMaker](https://github.com/aws-samples/sample-lerobot-policy-finetuning-on-sagemaker) — aws-samples. 一条命令完成 LeRobot v3 数据集检查→200 步冒烟门禁→训练→对比静止基线评估，支持 16 种策略。⚠️ 须逐一确认各策略的权重许可证（部分尚未明确，商用需自行法务审查）；部分策略未在 SageMaker 上验证（README 明示）
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-ko_hash: 442836fd3ba4a4e51bad0e6910c1e50c43dcee85
+ko_hash: f1cedb558035fe614a397ac1ce06442138ff28e1
 ---
 # Pillar 1 — Data Collection & Processing
 
@@ -113,6 +113,8 @@ _Note: some aggregators list DROID as "92,233 ep / Apache-2.0," but this is pres
 - Playbook: [pillar-3 Simulation](pillar-3.md)
 - (internal Isaac-on-AWS workshop deck — confirm needed ⚠️)
 - [VAMS — Visual Asset Management System](https://github.com/awslabs/visual-asset-management-system) — awslabs. Centralized management of visual assets such as USD scenes, point clouds, and CAD (versioning, lineage, viewers), for simulation environments and training data. Serverless CDK, near-production-grade · Since 2026-01 an Isaac Lab integration also trains and evaluates RL policies on AWS Batch GPUs ([official blog](https://aws.amazon.com/blogs/physical-ai/gpu-accelerated-robotic-simulation-training-with-nvidia-isaac-lab-in-vams/)); 2.6 (2026-10) redesigned workflow orchestration ([News](news.md#vams-2-6))
+- [Scalable Physical AI data generation — distributed Blender rendering](https://github.com/aws-samples/sample-scalable-physical-ai-data-generation) — aws-samples. A CDK app that reconstructs captured robot episodes in Blender, applies domain randomization, and distributes rendering across AWS Deadline Cloud GPU workers. ⚠️ The teleoperation app (Stage 1), Blender scene, and robot configuration are not in the repository, and an existing Deadline farm with a GPU fleet is required (per README)
+- [Agent-driven simulated demonstration data](https://github.com/aws-samples/sample-agentic-simulation-robot-teleoperation) — aws-samples. A Strands agent on Bedrock drives a simulated SO-101 arm in Isaac Lab through pick-and-place to produce a LeRobot v3 dataset; success is judged separately from simulator ground truth. ⚠️ README describes a single-user research instance — the environment server is unauthenticated on localhost, and the GPU bills while running
 
 ---
 
@@ -247,6 +249,8 @@ graph LR
 - [LeRobot teleop data collection on Greengrass sample](https://github.com/aws-samples/sample-lerobot-data-collection-on-aws-iot-greengrass) — aws-samples. Greengrass v2 custom component that records SO-ARM101 (leader/follower) + dual-camera teleoperation in LeRobot v3 format → auto-upload to S3. MQTT remote control from a web console + KVS live (WebRTC/HLS) and episode playback, validated on Jetson AGX Thor. Prime candidate for a "collection→S3" standardization demo. ⚠️ README states educational/demo only — not for production use (MIT-0)
 - [Android PAI data collection app](https://github.com/aws-samples/sample-physical-ai-data-collector-app) — aws-samples. Field smartphone video+IMU→S3 offline-queue upload. ⚠️ Early-stage sample
 - [NVIDIA CloudXR 6 on AWS](https://github.com/aws-samples/sample-cloudxr6-on-aws) — aws-samples. Streams GPU-rendered OpenXR scenes to Quest and Vision Pro headsets — a path for collecting demonstrations via XR teleoperation inside simulation. Latency evidence is a single AWS test (LA Local Zone, ~35 ms pose-to-render), so latency from Korean Regions/Local Zones must be measured separately ([News](news.md#cloudxr-6))
+- [Edge teleoperation capture → LeRobot conversion workshop sample](https://github.com/aws-samples/sample-physical-ai-edge-data-ingestion-and-preparation) — aws-samples. Greengrass components record SO-101 teleoperation (physical arm, or a simulated arm in Isaac Sim) as MCAP and upload to S3; a SageMaker processing job converts it to a LeRobot v3 dataset. ⚠️ README: a workshop companion and sample, not production software; one stack per account
+- [Robot Reel — offline replay and verification of LeRobot episodes](https://github.com/aws-samples/sample-physical-ai-robot-reel) — aws-samples. A local tool that exports one LeRobotDataset episode to an offline HTML replay page (cameras, commanded vs. measured joint charts) with SHA-256 hashes; no AWS account needed. ⚠️ README: sample code for learning and experimenting — it does not judge run success or prove who wrote a file
 
 ---
 

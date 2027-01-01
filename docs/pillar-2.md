@@ -141,6 +141,8 @@ graph TD
 - [Physical AI 101 — 처음 시작하는 사람을 위한 개념 지도](https://d2gup9k4vdzl3b.cloudfront.net/pai101/index.html) — 입문자용 단일 페이지: 큰 그림→연구 지형→VLA 파인튜닝→모델 내부→로봇 기초 개념→AWS의 역할, AWS PAI 참조 아키텍처·용어집 포함. 페이지 내 한국어/영어 전환, 말미에 이 플레이북을 다음 단계로 안내
 - [Physical AI Scaffolding Kit](https://github.com/aws-samples/sample-physical-ai-scaffolding-kit) — aws-samples. HyperPod Slurm 클러스터 + π0·GR00T·Isaac Lab Newton RL 학습 샘플, 다국어 README(ko·ja·en). AWS Japan Physical AI 개발 지원 프로그램 공식 자산
 - [Embodied AI Platform](https://github.com/aws-samples/sample-embodied-ai-platform) — aws-samples. GR00T VLA 텔레옵·모방학습 파인튜닝 on AWS Batch + DCV 워크스테이션 → SO-ARM100/101 실기 추론. ⚠️ 현재 GR00T 학습 컴포넌트 1개만 Available, 나머지 로드맵
+- [로봇 정책 워크벤치 — 학습·시뮬 평가·비교](https://github.com/aws-samples/sample-robot-policy-workbench) — aws-samples. SageMaker 학습(VLA 파인튜닝·Isaac Lab RL), Isaac Sim/MuJoCo 시드 평가와 쌍체 통계 비교, 에피소드의 LeRobot 데이터셋 재투입까지 CDK 3개 스택. ⚠️ README 기준 실로봇 제어는 운동학 대역 로봇으로만 시험, 컴포넌트 검사는 실수 방지용이지 공격 방어가 아님
+- [LeRobot 정책 파인튜닝 on SageMaker](https://github.com/aws-samples/sample-lerobot-policy-finetuning-on-sagemaker) — aws-samples. LeRobot v3 데이터셋 검사→200스텝 스모크 게이트→학습→정지 기준선 대비 평가를 한 명령으로 실행, 16종 정책 선택. ⚠️ 정책별 가중치 라이선스 확인 필수(일부 미확정, 상업 사용은 자체 법무 검토), 일부 정책은 SageMaker 미검증(README 명시)
 
 ---
 

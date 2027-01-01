@@ -1,5 +1,5 @@
 ---
-ko_hash: 409512ce529dc2df01d89e5ce6fd711dcca22a95
+ko_hash: ca103982f3ce9bccf152885d3c832c6e74359643
 ---
 # Pillar 2 — Model Training (VLA)
 
@@ -143,6 +143,8 @@ graph TD
 - [Physical AI 101 — a concept map for getting started](https://d2gup9k4vdzl3b.cloudfront.net/pai101/index.html) — single-page primer: big picture → research landscape → VLA fine-tuning → model internals → robot fundamentals → the role of AWS, with AWS PAI reference architectures and a glossary. Korean/English toggle built in; points to this playbook as the next step
 - [Physical AI Scaffolding Kit](https://github.com/aws-samples/sample-physical-ai-scaffolding-kit) — aws-samples. HyperPod Slurm cluster + π0·GR00T·Isaac Lab Newton RL training samples, multilingual README (ko·ja·en). Official asset of the AWS Japan Physical AI Development Support Program
 - [Embodied AI Platform](https://github.com/aws-samples/sample-embodied-ai-platform) — aws-samples. GR00T VLA teleoperation/imitation-learning fine-tuning on AWS Batch + DCV workstation → on-robot inference on SO-ARM100/101. ⚠️ Only the GR00T training component is Available; the rest is roadmap
+- [Robot policy workbench — train, evaluate in sim, compare](https://github.com/aws-samples/sample-robot-policy-workbench) — aws-samples. Three CDK stacks covering SageMaker training (VLA fine-tuning, Isaac Lab RL), seeded evaluation in Isaac Sim/MuJoCo with paired statistics, and feeding episodes back as LeRobot datasets. ⚠️ Per README, real-robot control is tested only against a kinematic stand-in, and component checks catch mistakes, not attacks
+- [LeRobot policy fine-tuning on SageMaker](https://github.com/aws-samples/sample-lerobot-policy-finetuning-on-sagemaker) — aws-samples. One command runs LeRobot v3 dataset checks → 200-step smoke gate → training → evaluation against a hold-still baseline, with 16 policy types. ⚠️ Check each policy's weight license (some unresolved; commercial use needs your own legal review); some policies are not verified on SageMaker (per README)
 
 ---
 

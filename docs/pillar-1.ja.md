@@ -1,5 +1,5 @@
 ---
-ko_hash: 442836fd3ba4a4e51bad0e6910c1e50c43dcee85
+ko_hash: f1cedb558035fe614a397ac1ce06442138ff28e1
 ---
 # Pillar 1 — データ収集 & 処理 (Data Collection & Processing)
 
@@ -114,6 +114,8 @@ _注意: 一部のアグリゲーターが DROID を「92,233 ep/Apache-2.0」�
 - プレイブック: [pillar-3 シミュレーション](pillar-3.md)
 - （社内 Isaac-on-AWS ワークショップ deck — 確認が必要 ⚠️）
 - [VAMS — Visual Asset Management System](https://github.com/awslabs/visual-asset-management-system) — awslabs。USD シーン·点群·CAD などビジュアルアセットの一元管理（バージョン·リネージ·ビューア）、シミュレーション環境·学習データ管理向け。CDK サーバーレス、near-production-grade · 2026-01 からは Isaac Lab 統合により AWS Batch GPU で RL ポリシーの学習・評価まで対応（[公式ブログ](https://aws.amazon.com/blogs/physical-ai/gpu-accelerated-robotic-simulation-training-with-nvidia-isaac-lab-in-vams/)）、2.6（2026-10）でワークフローオーケストレーションを再設計（[新着情報](news.md#vams-2-6)）
+- [スケーラブルな Physical AI データ生成 — Blender レンダリングの分散](https://github.com/aws-samples/sample-scalable-physical-ai-data-generation) — aws-samples. 収集したロボットエピソードを Blender で再構成し、ドメインランダマイゼーションを適用して、AWS Deadline Cloud の GPU ワーカーにレンダリングを分散する CDK アプリです。⚠️ テレオペレーションアプリ（Stage 1）、Blender シーン、ロボット設定はリポジトリに含まれず、既存の Deadline ファームと GPU フリートが必要です（README 記載）
+- [エージェント駆動のシミュレーション実演データ生成](https://github.com/aws-samples/sample-agentic-simulation-robot-teleoperation) — aws-samples. Bedrock 上の Strands エージェントが Isaac Lab のシミュレーション SO-101 アームでピック&プレースを行い、LeRobot v3 データセットを生成します。成否はシミュレーターの正解値で別途判定します。⚠️ README では単一ユーザー向け研究インスタンスとされ、環境サーバーは localhost で認証がなく、GPU は稼働中課金されます
 
 ---
 
@@ -248,6 +250,8 @@ graph LR
 - [LeRobot テレオペ収集 on Greengrass サンプル](https://github.com/aws-samples/sample-lerobot-data-collection-on-aws-iot-greengrass) — aws-samples。Greengrass v2 カスタムコンポーネントで SO-ARM101（リーダー/フォロワー）+デュアルカメラのテレオペレーションを LeRobot v3 形式で記録→S3 へ自動アップロード。Web コンソールから MQTT リモート制御 + KVS ライブ（WebRTC/HLS）・エピソード再生、Jetson AGX Thor で検証済み。「収集→S3」標準化デモの第一候補。⚠️ README 明記の教育・デモ用 — 本番環境での使用禁止（MIT-0）
 - [Android PAI データ収集アプリ](https://github.com/aws-samples/sample-physical-ai-data-collector-app) — aws-samples。現場スマートフォン映像+IMU→S3 オフラインキューアップロード。⚠️ 初期サンプル
 - [NVIDIA CloudXR 6 on AWS](https://github.com/aws-samples/sample-cloudxr6-on-aws) — aws-samples。GPU でレンダリングした OpenXR シーンを Quest・Vision Pro ヘッドセットへストリーミング — シミュレーション内の XR テレオペレーションでデモデータを集める経路。レイテンシの根拠は AWS 自身のテスト 1 件（LA Local Zone、pose-to-render 約 35 ms）のみで、韓国のリージョン・Local Zone からのレイテンシは別途実測が必要（[新着情報](news.md#cloudxr-6)）
+- [エッジのテレオペレーション収集→LeRobot 変換ワークショップサンプル](https://github.com/aws-samples/sample-physical-ai-edge-data-ingestion-and-preparation) — aws-samples. Greengrass コンポーネントが SO-101 実機（または Isaac Sim のシミュレーションアーム）のテレオペレーションを MCAP で記録して S3 にアップロードし、SageMaker の処理ジョブが LeRobot v3 データセットに変換します。⚠️ README 記載：ワークショップ付属のサンプルで本番ソフトウェアではありません。アカウントあたり 1 スタックのみです
+- [Robot Reel — LeRobot エピソードのオフライン再生・検証](https://github.com/aws-samples/sample-physical-ai-robot-reel) — aws-samples. LeRobotDataset のエピソード 1 件を、オフライン HTML 再生ページ（カメラ映像、指令値と実測の関節チャート）と SHA-256 ハッシュ付きで書き出すローカルツールです（AWS アカウント不要）。⚠️ README 記載：学習・実験用のサンプルで、実行の成否判定やファイル作成者の証明は行いません
 
 ---
 

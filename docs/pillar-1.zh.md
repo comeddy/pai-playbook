@@ -1,5 +1,5 @@
 ---
-ko_hash: 442836fd3ba4a4e51bad0e6910c1e50c43dcee85
+ko_hash: f1cedb558035fe614a397ac1ce06442138ff28e1
 ---
 # Pillar 1 — 数据采集 & 处理 (Data Collection & Processing)
 
@@ -113,6 +113,8 @@ _注意: 部分聚合方将 DROID 标为"92,233 ep/Apache-2.0"，但这被推测
 - Playbook: [pillar-3 仿真](pillar-3.md)
 - （内部 Isaac-on-AWS 研讨会 deck —— 需确认 ⚠️）
 - [VAMS — Visual Asset Management System](https://github.com/awslabs/visual-asset-management-system) —— awslabs。集中管理 USD 场景·点云·CAD 等视觉资产（版本·血缘·查看器），用于仿真环境与训练数据管理。CDK 无服务器，near-production-grade · 2026-01 起通过 Isaac Lab 集成，可在 AWS Batch GPU 上进行 RL 策略训练·评估（[官方博客](https://aws.amazon.com/blogs/physical-ai/gpu-accelerated-robotic-simulation-training-with-nvidia-isaac-lab-in-vams/)），2.6（2026-10）重新设计了工作流编排（[新消息](news.md#vams-2-6)）
+- [可扩展 Physical AI 数据生成 — Blender 分布式渲染](https://github.com/aws-samples/sample-scalable-physical-ai-data-generation) — aws-samples. CDK 应用：在 Blender 中重建采集到的机器人回合(episode)，应用域随机化，并将渲染分发到 AWS Deadline Cloud GPU 工作节点。⚠️ 遥操作应用（Stage 1）、Blender 场景和机器人配置不在仓库内，且需要已有的 Deadline 农场与 GPU 机群（README 明示）
+- [智能体驱动的仿真示范数据生成](https://github.com/aws-samples/sample-agentic-simulation-robot-teleoperation) — aws-samples. Bedrock 上的 Strands 智能体在 Isaac Lab 中控制仿真 SO-101 机械臂完成抓取放置，生成 LeRobot v3 数据集；是否成功由仿真器真值单独判定。⚠️ README 说明为单用户研究实例——环境服务器在 localhost 上无认证，GPU 运行期间持续计费
 
 ---
 
@@ -247,6 +249,8 @@ graph LR
 - [LeRobot 遥操作数据采集 on Greengrass 示例](https://github.com/aws-samples/sample-lerobot-data-collection-on-aws-iot-greengrass) —— aws-samples。以 Greengrass v2 自定义组件将 SO-ARM101（Leader/Follower）+ 双摄像头遥操作按 LeRobot v3 格式记录→自动上传 S3。可在 Web 控制台通过 MQTT 远程控制 + KVS 直播（WebRTC/HLS）·回合(episode)回放，已在 Jetson AGX Thor 上验证。"采集→S3"标准化演示的首选候选。⚠️ README 明示仅供教学·演示 —— 禁止用于生产环境（MIT-0）
 - [Android PAI 数据采集应用](https://github.com/aws-samples/sample-physical-ai-data-collector-app) —— aws-samples。现场智能手机视频+IMU→S3 离线队列上传。⚠️ 早期示例
 - [NVIDIA CloudXR 6 on AWS](https://github.com/aws-samples/sample-cloudxr6-on-aws) —— aws-samples。将 GPU 渲染的 OpenXR 场景流式传输到 Quest·Vision Pro 头显 —— 在仿真中通过 XR 遥操作采集演示数据的路径。延迟依据仅为 AWS 自身的一次测试（LA Local Zone，pose-to-render 约 35 ms），韩国区域·Local Zone 的延迟需另行实测（[新消息](news.md#cloudxr-6)）
+- [边缘遥操作采集→LeRobot 转换工作坊示例](https://github.com/aws-samples/sample-physical-ai-edge-data-ingestion-and-preparation) — aws-samples. Greengrass 组件将 SO-101 实机（或 Isaac Sim 中的仿真机械臂）遥操作记录为 MCAP 并上传到 S3，再由 SageMaker 处理作业转换为 LeRobot v3 数据集。⚠️ README 明示：工作坊配套示例，并非生产环境软件；每个账户仅支持一个堆栈
+- [Robot Reel — LeRobot 回合(episode)离线回放与校验](https://github.com/aws-samples/sample-physical-ai-robot-reel) — aws-samples. 本地工具：将一个 LeRobotDataset 回合导出为离线 HTML 回放页面（相机画面、指令值/实测关节图表）并附 SHA-256 哈希，无需 AWS 账户。⚠️ README 明示用于学习与实验——不判断运行是否成功，也不证明文件作者
 
 ---
 
