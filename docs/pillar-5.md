@@ -53,6 +53,9 @@ _개별 항목은 별도 표기가 없는 한 페이지 메타데이터(owner/up
 - [Self-improving Physical AI](https://github.com/aws-samples/sample-self-improving-physical-AI) — aws-samples. Bedrock 에이전트가 Isaac Sim·실기 SO-ARM101/XGO2/Zumi를 IoT로 제어, 에이전트 메모리로 sim-to-real 반복 학습
 - [Agentic AI Robot — 산업 안전 모니터링](https://github.com/aws-samples/sample-agentic-ai-robot) — aws-samples. AgentCore+IoT+로봇 자율 순찰·엣지 추론 데모, AWS AI x Industry Week 2025 시연, 한국어 README. ⚠️ 실험·교육용 명시 — 프로덕션 아님
 - [Smart Machines — 산업 장비 하이브리드 Physical AI](https://github.com/aws-samples/sample-smart-machines-physical-hybrid-ai) — aws-samples. 에이전트가 플릿 텔레메트리 이상 감지→원인 진단→티켓 생성·파라미터 조정까지 수행하는 풀스택 데모(멀티에이전트 챗·자연어 시나리오 빌더·KVS 영상→Bedrock 분석·Jetson YOLOWorld+VLM 엣지 모니터링). ⚠️ README 명시 데모 — 현재 굴착기(시뮬 텔레메트리)만 완동, 로봇 암은 WIP
+- [Auto-Heal — 로봇 기술 시뮬·파인튜닝·시험 루프](https://github.com/aws-samples/sample-Auto-Heal-for-Smart-Machines) — aws-samples. AgentCore 에이전트 + IoT Core/Greengrass + Cosmos 3로 로봇 기술을 개선하는 참조 구현(Yahboom·Jetson Orin Nano·ROS 2 Humble 대상, 파인튜닝 스택은 별도 배포). ⚠️ README 명시 데모·교육용 — production 사용 금지, SLA 없음, 물리 비상정지를 대체하지 않음
+- [Isaac Sim 에이전트 미션 — 밀폐공간 가스 점검](https://github.com/aws-samples/sample-agentic-robot-simulation-isaac-sim) — aws-samples. Bedrock의 Strands 에이전트가 Isaac Sim 사족 로봇 미션을 계획·실행, 안전 판단은 결정적 코드가 하고 특정 동작은 운영자 확인. ⚠️ README 명시 샘플 — production·안전 시스템 아님, 시뮬 전용(실로봇 명령 거부)
+- [Umarell — 산업 셀 멀티로봇 에이전트 계획](https://github.com/aws-samples/sample-industrial-multi-robot-agents) — aws-samples. LLM 에이전트가 용접·리벳 등 작업을 로봇에 배분해 충돌 없는 병렬 궤적을 계획, 플래너·셀 컨트롤러를 MCP 서버로 노출. ⚠️ 기본 컨트롤러는 시뮬 동작, 자격증명이 컨테이너 환경에 저장됨(README 명시)
 
 ---
 
@@ -86,7 +89,7 @@ _개별 항목은 별도 표기가 없는 한 페이지 메타데이터(owner/up
 
 **➡️ 다음 액션**: 오프라인 고객에게 **AWS Greengrass 에이전트 Guidance + 샘플코드를 출발점으로** 제시(GA 제품 아님을 정직히). 온/오프라인 하이브리드(엣지 SLM ↔ 클라우드 AgentCore) 설계.
 
-**🔗 관련 자산**: [pillar-4 엣지 배포](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core 패턴](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) — 공식 블로그. 로봇·엣지 장비를 MCP 툴처럼 다루는 Physical AI 에이전트를 IoT Core(MQTT) 위에 엮는 실전 패턴 — 엣지 운영(P4)과 다수 장비 조율(P5)을 잇는 현행 표준 경로
+**🔗 관련 자산**: [pillar-4 엣지 배포](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core 패턴](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) — 공식 블로그. 로봇·엣지 장비를 MCP 툴처럼 다루는 Physical AI 에이전트를 IoT Core(MQTT) 위에 엮는 실전 패턴 — 엣지 운영(P4)과 다수 장비 조율(P5)을 잇는 현행 표준 경로 · [IoT Bridge for ROS 2](https://github.com/awslabs/iot-bridge-for-ros2-on-aws) — awslabs. ROS 2 토픽·파라미터·서비스·액션을 IoT Core MQTT·Shadow·Commands·Jobs에 매핑, Greengrass 컴포넌트 실행 가능. ⚠️ README 명시 연구·개발·평가용 — 안전 인증 없음, 로봇의 비상정지·속도 제한은 별도 유지
 
 ---
 

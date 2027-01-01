@@ -1,5 +1,5 @@
 ---
-ko_hash: 409512ce529dc2df01d89e5ce6fd711dcca22a95
+ko_hash: ca103982f3ce9bccf152885d3c832c6e74359643
 ---
 # Pillar 2 — モデル学習 (Model Training · VLA)
 
@@ -144,6 +144,8 @@ graph TD
 - [Physical AI 101 — はじめての人のための概念マップ](https://d2gup9k4vdzl3b.cloudfront.net/pai101/index.html) — 入門者向け単一ページ：全体像→研究の地形→VLA ファインチューニング→モデル内部→ロボット基礎概念→AWS の役割、AWS PAI リファレンスアーキテクチャ・用語集付き。ページ内で韓国語/英語切替、締めくくりに本プレイブックを次のステップとして案内
 - [Physical AI Scaffolding Kit](https://github.com/aws-samples/sample-physical-ai-scaffolding-kit) — aws-samples。HyperPod Slurm クラスター + π0·GR00T·Isaac Lab Newton RL 学習サンプル、多言語 README（韓・日・英）。AWS Japan Physical AI 開発支援プログラム公式アセット
 - [Embodied AI Platform](https://github.com/aws-samples/sample-embodied-ai-platform) — aws-samples。GR00T VLA テレオペレーション·模倣学習ファインチューニング on AWS Batch + DCV ワークステーション → SO-ARM100/101 実機推論。⚠️ 現在 Available なのは GR00T 学習コンポーネント 1 つのみ、残りはロードマップ
+- [ロボットポリシーワークベンチ — 学習・シミュレーション評価・比較](https://github.com/aws-samples/sample-robot-policy-workbench) — aws-samples. SageMaker 学習（VLA ファインチューニング、Isaac Lab 強化学習）、Isaac Sim/MuJoCo でのシード付き評価と対応のある統計比較、エピソードの LeRobot データセット化による再学習までを 3 つの CDK スタックで構成します。⚠️ README によると実ロボット制御は運動学的な代替ロボットでのみ試験済みで、コンポーネント検査はミス検出用であり攻撃対策ではありません
+- [LeRobot ポリシーファインチューニング on SageMaker](https://github.com/aws-samples/sample-lerobot-policy-finetuning-on-sagemaker) — aws-samples. LeRobot v3 データセット検査→200 ステップのスモークゲート→学習→静止ベースライン比の評価を 1 コマンドで実行し、16 種のポリシーを選べます。⚠️ ポリシーごとの重みライセンス確認が必須です（一部は未確定、商用利用は自社の法務確認が必要）。一部のポリシーは SageMaker で未検証です（README 記載）
 
 ---
 

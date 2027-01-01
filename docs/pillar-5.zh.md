@@ -1,5 +1,5 @@
 ---
-ko_hash: 8d72cdedfd354e502caf9590586598250e273a65
+ko_hash: ca543cd0544c9701bd3903d940f2e0b15775c790
 ---
 # Pillar 5 — 智能体编排 (Agentic Orchestration)
 
@@ -56,6 +56,9 @@ _除非另有标注，各条目继承页面元数据（owner/updated/volatility�
 - [Self-improving Physical AI](https://github.com/aws-samples/sample-self-improving-physical-AI) —— aws-samples。Bedrock 智能体通过 IoT 控制 Isaac Sim 与实体机器人 SO-ARM101/XGO2/Zumi，借助智能体记忆进行 sim-to-real 迭代学习
 - [Agentic AI Robot — 工业安全监控](https://github.com/aws-samples/sample-agentic-ai-robot) —— aws-samples。AgentCore+IoT+机器人自主巡逻·边缘推理演示，曾在 AWS AI x Industry Week 2025 展示，含韩语 README。⚠️ 明确标注为实验·教育用途 —— 非生产环境
 - [Smart Machines — 工业设备混合 Physical AI](https://github.com/aws-samples/sample-smart-machines-physical-hybrid-ai) —— aws-samples。智能体完成机群遥测异常检测→根因诊断→建单·调整设备参数的全栈演示（多智能体对话·自然语言场景构建器·KVS 视频→Bedrock 分析·Jetson YOLOWorld+VLM 边缘监控）。⚠️ README 明示为演示 —— 目前仅挖掘机（模拟遥测）完整可用，机械臂为 WIP
+- [Auto-Heal — 机器人技能的仿真、微调与测试闭环](https://github.com/aws-samples/sample-Auto-Heal-for-Smart-Machines) — aws-samples. 用 AgentCore 智能体、IoT Core/Greengrass 和 Cosmos 3 改进机器人技能的参考实现（面向 Jetson Orin Nano + ROS 2 Humble 的 Yahboom 机器人；微调堆栈需单独部署）。⚠️ README 明示：演示与教学用示例，禁止用于生产环境，无 SLA，不能替代物理急停
+- [Isaac Sim 智能体任务 — 密闭空间气体检测](https://github.com/aws-samples/sample-agentic-robot-simulation-isaac-sim) — aws-samples. Bedrock 上的 Strands 智能体规划并执行 Isaac Sim 中四足机器人的任务；安全判断由确定性代码完成，特定动作需操作员确认。⚠️ README 明示：示例代码，非生产环境用途，也不是安全系统；仅限仿真（拒绝向实体机器人下发指令）
+- [Umarell — 工业单元多机器人智能体规划](https://github.com/aws-samples/sample-industrial-multi-robot-agents) — aws-samples. LLM 智能体将焊接、铆接等作业分配给机器人并规划无碰撞的并行轨迹；规划器和单元控制器以 MCP 服务器形式开放。⚠️ 默认控制器为仿真，凭证固化在容器环境中（README 明示）
 
 ---
 
@@ -89,7 +92,7 @@ _除非另有标注，各条目继承页面元数据（owner/updated/volatility�
 
 **➡️ 后续行动**: 向离线客户**以 AWS Greengrass 智能体 Guidance + 示例代码作为起点**提出（诚实说明不是 GA 产品）。设计在线/离线混合（边缘 SLM ↔ 云端 AgentCore）。
 
-**🔗 相关资产**: [pillar-4 边缘部署](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core 模式](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) —— 官方博客。在 IoT Core(MQTT) 上把机器人·边缘设备当作 MCP 工具来驱动 Physical AI 智能体的实战模式 —— 连接边缘运营(P4)与多设备协调(P5)的现行标准路径
+**🔗 相关资产**: [pillar-4 边缘部署](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core 模式](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) —— 官方博客。在 IoT Core(MQTT) 上把机器人·边缘设备当作 MCP 工具来驱动 Physical AI 智能体的实战模式 —— 连接边缘运营(P4)与多设备协调(P5)的现行标准路径 · [IoT Bridge for ROS 2](https://github.com/awslabs/iot-bridge-for-ros2-on-aws) — awslabs. 将 ROS 2 的话题、参数、服务、动作映射到 IoT Core MQTT、Shadow、Commands、Jobs，可作为 Greengrass 组件运行。⚠️ README 明示：供研究、开发与评估使用，未经安全认证——急停和限速须在机器人端独立保留
 
 ---
 

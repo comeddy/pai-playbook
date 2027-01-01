@@ -1,5 +1,5 @@
 ---
-ko_hash: 8d72cdedfd354e502caf9590586598250e273a65
+ko_hash: ca543cd0544c9701bd3903d940f2e0b15775c790
 ---
 # Pillar 5 — Agentic Orchestration
 
@@ -56,6 +56,9 @@ _Unless separately noted, each item inherits the page metadata (owner/updated/vo
 - [Self-improving Physical AI](https://github.com/aws-samples/sample-self-improving-physical-AI) — aws-samples. Bedrock agents control Isaac Sim and real robots SO-ARM101/XGO2/Zumi via IoT, iterative sim-to-real learning with agent memory
 - [Agentic AI Robot — industrial safety monitoring](https://github.com/aws-samples/sample-agentic-ai-robot) — aws-samples. AgentCore+IoT+robot autonomous patrol and edge inference demo, shown at AWS AI x Industry Week 2025, Korean README. ⚠️ Explicitly experimental/educational — not for production
 - [Smart Machines — hybrid Physical AI for industrial equipment](https://github.com/aws-samples/sample-smart-machines-physical-hybrid-ai) — aws-samples. Full-stack demo where agents detect fleet telemetry anomalies → diagnose root causes → create tickets and adjust machine parameters (multi-agent chat, natural-language scenario builder, KVS video → Bedrock analysis, Jetson YOLOWorld+VLM edge monitoring). ⚠️ README-stated demo — only excavators (simulated telemetry) fully work today; robot arms are WIP
+- [Auto-Heal — simulate, fine-tune, and test robot skills](https://github.com/aws-samples/sample-Auto-Heal-for-Smart-Machines) — aws-samples. A reference implementation that improves robot skills with an AgentCore agent, IoT Core/Greengrass, and Cosmos 3 (targets a Yahboom robot on Jetson Orin Nano with ROS 2 Humble; the fine-tuning stack is deployed separately). ⚠️ README: demonstration and educational sample, not for production use, no SLA, does not replace a physical emergency stop
+- [Agent-run missions in Isaac Sim — confined-space gas inspection](https://github.com/aws-samples/sample-agentic-robot-simulation-isaac-sim) — aws-samples. A Strands agent on Bedrock plans and runs a quadruped mission in Isaac Sim; deterministic code makes safety decisions and an operator confirms certain actions. ⚠️ README: sample code, not for production use and not a safety system; simulation only (refuses to command a real robot)
+- [Umarell — multi-robot agentic planning for industrial cells](https://github.com/aws-samples/sample-industrial-multi-robot-agents) — aws-samples. LLM agents assign welding, riveting and similar operations to robots and plan collision-free parallel trajectories; planner and cell controller are exposed as MCP servers. ⚠️ The default controller is simulated, and credentials are baked into the container environment (per README)
 
 ---
 
@@ -89,7 +92,7 @@ _Unless separately noted, each item inherits the page metadata (owner/updated/vo
 
 **➡️ Next action**: for offline customers, **present the AWS Greengrass agent Guidance + sample code as a starting point** (honestly, not a GA product). Design an on/offline hybrid (edge SLM ↔ cloud AgentCore).
 
-**🔗 Related assets**: [pillar-4 edge deployment](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core pattern](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) — official blog. A practical pattern weaving Physical AI agents that treat robots/edge devices like MCP tools on top of IoT Core (MQTT) — the current standard path linking edge operations (P4) and multi-device coordination (P5)
+**🔗 Related assets**: [pillar-4 edge deployment](pillar-4.md) · [pillar-1](pillar-1.md) · [MCP+MQTT on AWS IoT Core pattern](https://aws.amazon.com/blogs/physical-ai/building-physical-ai-agents-with-mcp-and-mqtt-on-aws-iot-core/) — official blog. A practical pattern weaving Physical AI agents that treat robots/edge devices like MCP tools on top of IoT Core (MQTT) — the current standard path linking edge operations (P4) and multi-device coordination (P5) · [IoT Bridge for ROS 2](https://github.com/awslabs/iot-bridge-for-ros2-on-aws) — awslabs. Maps ROS 2 topics, parameters, services and actions to IoT Core MQTT, Shadow, Commands and Jobs; can run as a Greengrass component. ⚠️ README: provided for research, development, and evaluation; not safety certified — keep emergency stops and speed limits on the robot
 
 ---
 

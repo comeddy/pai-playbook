@@ -110,6 +110,8 @@ _주의: 일부 애그리게이터가 DROID를 "92,233 ep/Apache-2.0"로 표기�
 - 플레이북: [pillar-3 시뮬레이션](pillar-3.md)
 - (사내 Isaac-on-AWS 워크숍 deck — 확인 필요 ⚠️)
 - [VAMS — Visual Asset Management System](https://github.com/awslabs/visual-asset-management-system) — awslabs. USD 씬·포인트클라우드·CAD 등 시각 자산 중앙 관리(버전·계보·뷰어), 시뮬레이션 환경·학습 데이터 관리용. CDK 서버리스, near-production-grade · 2026-01 Isaac Lab 통합으로 AWS Batch GPU에서 RL 정책 학습·평가까지 지원([공식 블로그](https://aws.amazon.com/blogs/physical-ai/gpu-accelerated-robotic-simulation-training-with-nvidia-isaac-lab-in-vams/)), 2.6(2026-10)에서 워크플로 오케스트레이션 재설계([새 소식](news.md#vams-2-6))
+- [확장형 Physical AI 데이터 생성 — Blender 렌더링 분산](https://github.com/aws-samples/sample-scalable-physical-ai-data-generation) — aws-samples. 캡처한 로봇 에피소드를 Blender에서 재구성하고 도메인 랜덤화를 적용해 AWS Deadline Cloud GPU 워커에 렌더링을 분산하는 CDK 앱. ⚠️ 텔레옵 앱(Stage 1)·Blender 씬·로봇 설정은 저장소에 없고, 기존 Deadline 팜·GPU 플릿이 필요(README 명시)
+- [에이전트 구동 시뮬 시연 데이터 생성](https://github.com/aws-samples/sample-agentic-simulation-robot-teleoperation) — aws-samples. Bedrock의 Strands 에이전트가 Isaac Lab의 시뮬 SO-101 팔로 집어 옮기기를 수행해 LeRobot v3 데이터셋을 생성, 성공 여부는 시뮬레이터 정답값으로 별도 판정. ⚠️ README 명시 단일 사용자용 연구 인스턴스 — 환경 서버가 localhost에서 무인증, GPU 상시 과금 주의
 
 ---
 
@@ -244,6 +246,8 @@ graph LR
 - [LeRobot 텔레옵 수집 on Greengrass 샘플](https://github.com/aws-samples/sample-lerobot-data-collection-on-aws-iot-greengrass) — aws-samples. Greengrass v2 커스텀 컴포넌트로 SO-ARM101(리더/팔로워)+듀얼 카메라 텔레옵을 LeRobot v3 포맷 기록→S3 자동 업로드. 웹 콘솔에서 MQTT 원격 제어 + KVS 라이브(WebRTC/HLS)·에피소드 재생, Jetson AGX Thor 검증. "수집→S3" 표준화 데모의 1차 후보. ⚠️ README 명시 교육·데모용 — production 사용 금지(MIT-0)
 - [Android PAI 데이터 수집 앱](https://github.com/aws-samples/sample-physical-ai-data-collector-app) — aws-samples. 현장 스마트폰 영상+IMU→S3 오프라인 큐 업로드. ⚠️ 초기 샘플
 - [NVIDIA CloudXR 6 on AWS](https://github.com/aws-samples/sample-cloudxr6-on-aws) — aws-samples. GPU로 렌더링한 OpenXR 장면을 Quest·Vision Pro 헤드셋으로 스트리밍 — 시뮬레이션 안 XR 텔레옵으로 시연 데이터를 모으는 경로. 지연 근거는 AWS 자체 테스트 1건(LA Local Zone, pose-to-render 약 35 ms)뿐이라 한국 리전·Local Zone 지연은 별도 실측 필요([새 소식](news.md#cloudxr-6))
+- [엣지 텔레옵 수집→LeRobot 변환 워크숍 샘플](https://github.com/aws-samples/sample-physical-ai-edge-data-ingestion-and-preparation) — aws-samples. Greengrass 컴포넌트가 SO-101 실기(또는 Isaac Sim 시뮬 팔) 텔레옵을 MCAP으로 기록해 S3에 올리고, SageMaker 처리 작업이 LeRobot v3 데이터셋으로 변환. ⚠️ README 명시 워크숍 동반 샘플 — production 소프트웨어 아님, 계정당 스택 1개
+- [Robot Reel — LeRobot 에피소드 오프라인 재생·검증](https://github.com/aws-samples/sample-physical-ai-robot-reel) — aws-samples. LeRobotDataset 에피소드 1개를 오프라인 HTML 재생 페이지(카메라·지령/실측 관절 차트)와 SHA-256 해시로 내보내는 로컬 도구(AWS 계정 불필요). ⚠️ README 명시 학습·실험용 — 성공 여부 판정·작성자 증명은 하지 않음
 
 ---
 
